@@ -1,13 +1,16 @@
-// Takes text like "Buy at ₹1,314" and returns the number 1314
+// Takes text like "Buy at ₹1,314" and returns 1314.
+// Keeps the minus sign: "-₹59" returns -59
 function parsePrice(text) {
-  const match = text.match(/₹\s*([\d,]+(?:\.\d+)?)/);
+  const match = text.match(/([-\u2212])?\s*₹\s*([\d,]+(?:\.\d+)?)/);
 
   if (!match) {
-    return null; // no number found (e.g. just "₹" on its own)
+    return null; // no number found
   }
 
-  const numberText = match[1].replace(/,/g, ""); // "1,314" → "1314"
-  return parseFloat(numberText);                // "1314" → 1314
+  const numberText = match[2].replace(/,/g, ""); // "1,314" → "1314"
+  const number = parseFloat(numberText);         // "1314" → 1314
+
+  return match[1] ? -number : number;            // minus sign found → make it negative
 }
 
 // Counts how many ₹ signs a piece of text has
