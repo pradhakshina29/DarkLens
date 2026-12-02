@@ -81,6 +81,10 @@ const FEE_WORDS = ["fee", "charge", "delivery", "handling", "packaging", "platfo
 
 // Words that usually mean "this is the final amount you pay"
 const TOTAL_WORDS = ["total amount", "to pay", "grand total", "amount payable", "order total", "you pay"];
+// Words that mean "this is NOT a fee": offers, donations, tips, payment methods
+const SKIP_WORDS = ["save", "saved", "saving", "offer", "discount", "coupon", "cashback",
+                    "donate", "donation", "gold", "membership", "tip",
+                    "cash on delivery", "pay on delivery", "cod", "upi", "card", "wallet", "net banking", "emi"];
 // True if the text contains any of the words as a WHOLE word.
 // "Platform Fee" → yes, "Feeding India" → no.
 // Also allows plurals: "fees", "charges", "taxes"
@@ -128,13 +132,16 @@ function scanPage() {
         // Some sites put "₹" and "118" in separate boxes, so try the row too
         const price = parsePrice(text) ?? parsePrice(rowText);
 
-        // Is this row the total, a fee, or something else?
+        // Is this row the total, something to skip, a fee, or something else?
         const isTotal = hasWord(rowText, TOTAL_WORDS);
+        const isSkip = hasWord(rowText, SKIP_WORDS);
         const isFee = hasWord(rowText, FEE_WORDS);
 
         if (isTotal) {
           total = price;
           console.log("DarkLens TOTAL:", rowText, "→", price);
+        } else if (isSkip) {
+          console.log("DarkLens skipped:", rowText, "→", price);
         } else if (isFee) {
           fees.push({ label: rowText, price: price });
           console.log("DarkLens FEE:", rowText, "→", price);
@@ -150,6 +157,7 @@ function scanPage() {
   for (const fee of fees) {
     totalFees = totalFees + fee.price;
   }
+  totalFees = Math.round(totalFees * 100) / 100;  // 165.94000000000003 → 165.94
 
   console.log("===== DarkLens SUMMARY =====");
   console.log("DarkLens fees found:", fees.length);
