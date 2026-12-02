@@ -91,13 +91,25 @@ const SKIP_WORDS = ["save", "saved", "saving", "offer", "discount", "coupon", "c
 function hasWord(text, words) {
   return words.some(word => new RegExp("\\b" + word + "(s|es)?\\b", "i").test(text));
 }
+
+// True if the element is actually visible to the user
+// (not display:none, not visibility:hidden, not see-through, not zero size)
+function isVisible(element) {
+  const shown = element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  if (!shown) return false;
+
+  const box = element.getBoundingClientRect();
+  return box.width > 0 && box.height > 0;
+}
+
 console.log("DarkLens is running on this page!");
 
 function scanPage() {
   const allElements = document.querySelectorAll("*");
 
   // Places to store what we find
-  const fees = [];    // list of fees we find, e.g. { label: "Platform Fee ₹10", price: 10 }
+  const fees = [];       // list of fees we find, e.g. { label: "Platform Fee ₹10", price: 10 }
+  const discounts = [];  // money taken OFF, e.g. { label: "Free Delivery -₹40", price: -40 }
   let total = null;   // the final amount, once we find it
 
   for (const element of allElements) {
@@ -116,8 +128,8 @@ function scanPage() {
         }
       }
 
-      // Only handle the smallest box
-      if (!childHasPrice) {
+      // Only handle the smallest box, and only if the user can see it
+      if (!childHasPrice && isVisible(element)) {
         // Plan A: climb up to the row. Plan B: look left on the same line.
         let rowText = findRowText(element, text);
         if (!rowText) {
@@ -132,14 +144,18 @@ function scanPage() {
         // Some sites put "₹" and "118" in separate boxes, so try the row too
         const price = parsePrice(text) ?? parsePrice(rowText);
 
-        // Is this row the total, something to skip, a fee, or something else?
+        // Is this row the total, a discount, something to skip, a fee, or something else?
         const isTotal = hasWord(rowText, TOTAL_WORDS);
-        const isSkip = hasWord(rowText, SKIP_WORDS);
+        const saysFee = hasWord(rowText, ["fee", "charge"]);  // clearly a fee, even if skip words appear
+        const isSkip = hasWord(rowText, SKIP_WORDS) && !saysFee;
         const isFee = hasWord(rowText, FEE_WORDS);
 
         if (isTotal) {
           total = price;
           console.log("DarkLens TOTAL:", rowText, "→", price);
+        } else if (price !== null && price < 0) {
+          discounts.push({ label: rowText, price: price });
+          console.log("DarkLens DISCOUNT:", rowText, "→", price);
         } else if (isSkip) {
           console.log("DarkLens skipped:", rowText, "→", price);
         } else if (isFee) {
@@ -152,19 +168,31 @@ function scanPage() {
     }
   }
 
-  // Add up the fees and print a summary
+  // Add up the fees and the discounts
   let totalFees = 0;
   for (const fee of fees) {
     totalFees = totalFees + fee.price;
   }
   totalFees = Math.round(totalFees * 100) / 100;  // 165.94000000000003 → 165.94
 
+  let totalDiscounts = 0;
+  for (const d of discounts) {
+    totalDiscounts = totalDiscounts + d.price;
+  }
+  totalDiscounts = Math.round(totalDiscounts * 100) / 100;
+
+  // Print the summary
   console.log("===== DarkLens SUMMARY =====");
   console.log("DarkLens fees found:", fees.length);
   for (const fee of fees) {
     console.log("DarkLens  •", fee.label.replace(/\s+/g, " "), "→ ₹" + fee.price);
   }
   console.log("DarkLens total fees: ₹" + totalFees);
+  console.log("DarkLens discounts found:", discounts.length);
+  for (const d of discounts) {
+    console.log("DarkLens  •", d.label.replace(/\s+/g, " "), "→ ₹" + d.price);
+  }
+  console.log("DarkLens total discounts: ₹" + totalDiscounts);
   console.log("DarkLens you pay: " + (total !== null ? "₹" + total : "not found on this page"));
 }
 
