@@ -81,7 +81,12 @@ const FEE_WORDS = ["fee", "charge", "delivery", "handling", "packaging", "platfo
 
 // Words that usually mean "this is the final amount you pay"
 const TOTAL_WORDS = ["total amount", "to pay", "grand total", "amount payable", "order total", "you pay"];
-
+// True if the text contains any of the words as a WHOLE word.
+// "Platform Fee" → yes, "Feeding India" → no.
+// Also allows plurals: "fees", "charges", "taxes"
+function hasWord(text, words) {
+  return words.some(word => new RegExp("\\b" + word + "(s|es)?\\b", "i").test(text));
+}
 console.log("DarkLens is running on this page!");
 
 function scanPage() {
@@ -124,9 +129,8 @@ function scanPage() {
         const price = parsePrice(text) ?? parsePrice(rowText);
 
         // Is this row the total, a fee, or something else?
-        const lowerRow = rowText.toLowerCase();
-        const isTotal = TOTAL_WORDS.some(word => lowerRow.includes(word));
-        const isFee = FEE_WORDS.some(word => lowerRow.includes(word));
+        const isTotal = hasWord(rowText, TOTAL_WORDS);
+        const isFee = hasWord(rowText, FEE_WORDS);
 
         if (isTotal) {
           total = price;
