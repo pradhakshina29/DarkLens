@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "DarkLens",
-  "version": "0.1",
+  "version": "0.2",
+  "permissions": ["storage"],
   "content_scripts": [
     {
       "matches": ["https://*/*"],

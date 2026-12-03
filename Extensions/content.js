@@ -162,6 +162,107 @@ function round2(n) {
   return Math.round(n * 100) / 100;
 }
 
+// ===================== JOURNEY TRACKING (Step 9) =====================
+
+// One storage slot per site, so Amazon and Flipkart don't mix: "darklens:amazon.in"
+const STORAGE_KEY = "darklens:" + location.hostname.replace(/^www\./, "");
+
+// A remembered price older than this is ignored (you probably started a new purchase)
+const MAX_AGE_HOURS = 6;
+
+// Buttons that mean "this is a product page"
+const BUY_BUTTON = /add to (cart|bag|basket)|buy now|add to trolley/i;
+
+// Buttons that mean "this is the checkout / payment page"
+const CHECKOUT_BUTTON = /place (your )?order|proceed to (buy|checkout|pay)|continue to payment|make payment|^pay\s*₹/i;
+
+// True if the page has a visible button (or button text) matching the pattern
+function hasVisibleButton(pattern) {
+  for (const el of document.querySelectorAll("button, a, input[type=submit], [role=button], span")) {
+    const text = (el.innerText || el.value || "").trim();
+    if (text.length < 40 && pattern.test(text) && isVisible(el)) return true;
+  }
+  return false;
+}
+
+// What kind of page is this? Buttons decide first, prices only as a fallback.
+function getPageType(rows) {
+  if (hasVisibleButton(CHECKOUT_BUTTON)) return "checkout";
+  if (hasVisibleButton(BUY_BUTTON)) return "product";
+  if (rows.some(r => r.kind === "total")) return "checkout";
+  return "other";
+}
+
+// The product's selling price = the BIGGEST price near the top of the page,
+// ignoring crossed-out prices (those are the MRP, not what you pay)
+function findProductPrice(rows) {
+  let best = null;
+  let bestSize = 0;
+
+  for (const row of rows) {
+    if (row.price === null || row.price <= 0) continue;
+
+    const style = getComputedStyle(row.element);
+    if (style.textDecorationLine.includes("line-through")) continue;  // crossed-out MRP
+
+    const top = row.element.getBoundingClientRect().top + window.scrollY;
+    if (top > 1200) continue;  // too far down: recommendations, not this product
+
+    const size = parseFloat(style.fontSize);
+    if (size > bestSize) {
+      bestSize = size;
+      best = row;
+    }
+  }
+  return best;
+}
+
+// Product page → remember the price
+function rememberProductPrice(row) {
+  const record = {
+    price: row.price,
+    title: document.title.slice(0, 80),
+    url: location.href,
+    time: Date.now()
+  };
+  chrome.storage.local.set({ [STORAGE_KEY]: record });
+  console.log("DarkLens JOURNEY: remembered product price ₹" + row.price + " (" + record.title + ")");
+}
+
+// Checkout page → compare with the remembered price
+async function compareWithProductPage(total, itemTotal, totalFees) {
+  // Fee increase over the items, works even without a product page
+  if (itemTotal) {
+    const extra = round2(total - itemTotal);
+    const pct = round2((extra / itemTotal) * 100);
+    console.log("DarkLens JOURNEY: items ₹" + itemTotal + " → you pay ₹" + total + " (+₹" + extra + ", +" + pct + "%)");
+  }
+
+  const data = await chrome.storage.local.get(STORAGE_KEY);
+  const product = data[STORAGE_KEY];
+
+  if (!product) {
+    console.log("DarkLens JOURNEY: no product page remembered for this site");
+    return;
+  }
+
+  const ageHours = (Date.now() - product.time) / (1000 * 60 * 60);
+  if (ageHours > MAX_AGE_HOURS) {
+    console.log("DarkLens JOURNEY: remembered price is " + Math.round(ageHours) + " h old, ignoring it");
+    return;
+  }
+
+  const extra = round2(total - product.price);
+  const pct = round2((extra / product.price) * 100);
+  console.log("DarkLens JOURNEY: product page showed ₹" + product.price + " → you pay ₹" + total +
+              " (+₹" + extra + ", +" + pct + "%)");
+
+  if (itemTotal && Math.abs(itemTotal - product.price) > 1) {
+    console.log("DarkLens JOURNEY: note: item total ₹" + itemTotal + " ≠ product page ₹" + product.price +
+                " (more than one item in the cart, or the price changed)");
+  }
+}
+
 console.log("DarkLens is running on this page!");
 
 function scanPage() {
@@ -195,6 +296,16 @@ function scanPage() {
     const price = parsePrice(text) ?? parsePrice(rowText);
 
     rows.push({ element, rowText, price, kind: classifyRow(rowText, price) });
+  }
+
+  // ---- Which page is this? (Step 9) ----
+  const pageType = getPageType(rows);
+  console.log("DarkLens page type:", pageType);
+
+  if (pageType === "product") {
+    const productRow = findProductPrice(rows);
+    if (productRow) rememberProductPrice(productRow);
+    return;  // a product page has no bill, so stop here
   }
 
   // ---- Pass 2: keep only rows inside the bill box (Step 7) ----
@@ -254,6 +365,11 @@ function scanPage() {
   console.log("DarkLens total discounts: ₹" + totalDiscounts);
   console.log("DarkLens item total: " + (itemTotal !== null ? "₹" + itemTotal : "not found on this page"));
   console.log("DarkLens you pay: " + (total !== null ? "₹" + total : "not found on this page"));
+
+  // ---- Journey (Step 9): compare with the remembered product price ----
+  if (pageType === "checkout" && total !== null) {
+    compareWithProductPage(total, itemTotal, totalFees);
+  }
 
   // Self-check: items + fees + discounts should equal what you pay
   if (itemTotal !== null && total !== null) {
