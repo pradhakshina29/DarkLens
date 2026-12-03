@@ -80,7 +80,15 @@ function findLabelOnSameLine(element) {
 const FEE_WORDS = ["fee", "charge", "delivery", "handling", "packaging", "platform", "convenience", "tax", "gst"];
 
 // Words that usually mean "this is the final amount you pay"
-const TOTAL_WORDS = ["total amount", "to pay", "grand total", "amount payable", "order total", "you pay"];
+const TOTAL_WORDS = ["total amount", "to pay", "grand total", "amount payable", "order total", "you pay",
+                     "total due", "net amount", "net payable", "total payable", "amount to pay",
+                     "final amount", "bill total", "total"];
+
+// Words that mean "this is the price of the items, before fees"
+const ITEM_WORDS = ["item total", "item", "subtotal", "sub total", "total mrp", "cart total", "bag total"];
+
+// Words that mean money SAVED, never the total (e.g. "Total savings ₹200")
+const SAVING_WORDS = ["save", "saved", "saving"];
 // Words that mean "this is NOT a fee": offers, donations, tips, payment methods
 const SKIP_WORDS = ["save", "saved", "saving", "offer", "discount", "coupon", "cashback",
                     "donate", "donation", "gold", "membership", "tip",
@@ -110,7 +118,8 @@ function scanPage() {
   // Places to store what we find
   const fees = [];       // list of fees we find, e.g. { label: "Platform Fee ₹10", price: 10 }
   const discounts = [];  // money taken OFF, e.g. { label: "Free Delivery -₹40", price: -40 }
-  let total = null;   // the final amount, once we find it
+  let total = null;      // the final amount. If several rows match, the LAST one wins
+  let itemTotal = null;  // price of the items before fees
 
   for (const element of allElements) {
     // Skip code blocks: <script> and <style> can contain ₹ inside the page's data
@@ -145,12 +154,16 @@ function scanPage() {
         const price = parsePrice(text) ?? parsePrice(rowText);
 
         // Is this row the total, a discount, something to skip, a fee, or something else?
-        const isTotal = hasWord(rowText, TOTAL_WORDS);
+        const isItems = hasWord(rowText, ITEM_WORDS);
+        const isTotal = hasWord(rowText, TOTAL_WORDS) && !hasWord(rowText, SAVING_WORDS);
         const saysFee = hasWord(rowText, ["fee", "charge"]);  // clearly a fee, even if skip words appear
         const isSkip = hasWord(rowText, SKIP_WORDS) && !saysFee;
         const isFee = hasWord(rowText, FEE_WORDS);
 
-        if (isTotal) {
+        if (isItems) {
+          itemTotal = price;
+          console.log("DarkLens ITEMS:", rowText, "→", price);
+        } else if (isTotal) {
           total = price;
           console.log("DarkLens TOTAL:", rowText, "→", price);
         } else if (price !== null && price < 0) {
@@ -193,7 +206,20 @@ function scanPage() {
     console.log("DarkLens  •", d.label.replace(/\s+/g, " "), "→ ₹" + d.price);
   }
   console.log("DarkLens total discounts: ₹" + totalDiscounts);
+  console.log("DarkLens item total: " + (itemTotal !== null ? "₹" + itemTotal : "not found on this page"));
   console.log("DarkLens you pay: " + (total !== null ? "₹" + total : "not found on this page"));
+
+  // Self-check: items + fees + discounts should equal what you pay
+  if (itemTotal !== null && total !== null) {
+    const expected = Math.round((itemTotal + totalFees + totalDiscounts) * 100) / 100;
+    const gap = Math.round((total - expected) * 100) / 100;
+
+    if (Math.abs(gap) <= 1) {
+      console.log("DarkLens CHECK ✅ " + itemTotal + " + " + totalFees + " + (" + totalDiscounts + ") = " + expected + " matches ₹" + total);
+    } else {
+      console.log("DarkLens CHECK ❌ expected ₹" + expected + " but page says ₹" + total + " (gap ₹" + gap + "): something was missed or counted twice");
+    }
+  }
 }
 
 // Scan once when the page loads...
