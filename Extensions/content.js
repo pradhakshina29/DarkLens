@@ -110,109 +110,155 @@ function isVisible(element) {
   return box.width > 0 && box.height > 0;
 }
 
+// Decides what kind of row this is.
+// Order matters: the first match wins.
+function classifyRow(rowText, price) {
+  const saysFee = hasWord(rowText, ["fee", "charge"]);  // clearly a fee, even if skip words appear
+
+  if (hasWord(rowText, ITEM_WORDS)) return "items";
+  if (hasWord(rowText, TOTAL_WORDS) && !hasWord(rowText, SAVING_WORDS)) return "total";
+  if (price !== null && price < 0) return "discount";
+  if (hasWord(rowText, SKIP_WORDS) && !saysFee) return "skip";
+  if (hasWord(rowText, FEE_WORDS)) return "fee";
+  return "other";
+}
+
+// The smallest box on the page that contains BOTH elements
+function commonBox(a, b) {
+  let box = a;
+  while (box && !box.contains(b)) {
+    box = box.parentElement;
+  }
+  return box || document.body;
+}
+
+// Finds the bill / price-details box: the smallest box that holds the item total AND a final total.
+// Without an item total, climb up from the total until the box holds at least 3 prices.
+function findBillBox(rows) {
+  const itemRows = rows.filter(r => r.kind === "items");
+  const totalRows = rows.filter(r => r.kind === "total");
+  if (totalRows.length === 0) return document.body;
+
+  if (itemRows.length > 0) {
+    const itemEl = itemRows[itemRows.length - 1].element;
+    let best = null;
+    for (const t of totalRows) {
+      const box = commonBox(itemEl, t.element);
+      if (!best || box.innerText.length < best.innerText.length) best = box;  // keep the smallest
+    }
+    return best;
+  }
+
+  let box = totalRows[totalRows.length - 1].element;
+  for (let level = 0; level < 8 && box.parentElement; level++) {
+    box = box.parentElement;
+    if (countRupees(box.innerText) >= 3) return box;
+  }
+  return document.body;
+}
+
+// Rounds to 2 decimals: 165.94000000000003 → 165.94
+function round2(n) {
+  return Math.round(n * 100) / 100;
+}
+
 console.log("DarkLens is running on this page!");
 
 function scanPage() {
-  const allElements = document.querySelectorAll("*");
+  // ---- Pass 1: find every visible price and work out what kind of row it is ----
+  const rows = [];  // e.g. { element, rowText: "Platform fee ₹14.99", price: 14.99, kind: "fee" }
 
-  // Places to store what we find
-  const fees = [];       // list of fees we find, e.g. { label: "Platform Fee ₹10", price: 10 }
-  const discounts = [];  // money taken OFF, e.g. { label: "Free Delivery -₹40", price: -40 }
-  let total = null;      // the final amount. If several rows match, the LAST one wins
-  let itemTotal = null;  // price of the items before fees
-
-  for (const element of allElements) {
+  for (const element of document.querySelectorAll("*")) {
     // Skip code blocks: <script> and <style> can contain ₹ inside the page's data
     if (["SCRIPT", "STYLE", "NOSCRIPT"].includes(element.tagName)) continue;
 
     const text = element.innerText;
+    if (!text || !text.includes("₹")) continue;
 
-    if (text && text.includes("₹")) {
+    // Only handle the smallest box (no child also has ₹), and only if the user can see it
+    const childHasPrice = [...element.children].some(c => (c.innerText || "").includes("₹"));
+    if (childHasPrice || !isVisible(element)) continue;
 
-      // Does any child of this element ALSO contain ₹?
-      let childHasPrice = false;
-      for (const child of element.children) {
-        if (child.innerText && child.innerText.includes("₹")) {
-          childHasPrice = true;
-        }
-      }
+    // Plan A: climb up to the row. Plan B: look left on the same line.
+    let rowText = findRowText(element, text);
+    if (!rowText) {
+      rowText = findLabelOnSameLine(element) + " " + text.trim();
+    }
 
-      // Only handle the smallest box, and only if the user can see it
-      if (!childHasPrice && isVisible(element)) {
-        // Plan A: climb up to the row. Plan B: look left on the same line.
-        let rowText = findRowText(element, text);
-        if (!rowText) {
-          rowText = findLabelOnSameLine(element) + " " + text.trim();
-        }
+    // If the row has no words (just "₹118"), look left for the label too
+    if (!/[a-zA-Z]/.test(rowText)) {
+      rowText = findLabelOnSameLine(element) + " " + rowText;
+    }
+    rowText = rowText.replace(/\s+/g, " ").trim();
 
-        // If the row has no words (just "₹118"), look left for the label too
-        if (!/[a-zA-Z]/.test(rowText)) {
-          rowText = findLabelOnSameLine(element) + " " + rowText;
-        }
+    // Some sites put "₹" and "118" in separate boxes, so try the row too
+    const price = parsePrice(text) ?? parsePrice(rowText);
 
-        // Some sites put "₹" and "118" in separate boxes, so try the row too
-        const price = parsePrice(text) ?? parsePrice(rowText);
+    rows.push({ element, rowText, price, kind: classifyRow(rowText, price) });
+  }
 
-        // Is this row the total, a discount, something to skip, a fee, or something else?
-        const isItems = hasWord(rowText, ITEM_WORDS);
-        const isTotal = hasWord(rowText, TOTAL_WORDS) && !hasWord(rowText, SAVING_WORDS);
-        const saysFee = hasWord(rowText, ["fee", "charge"]);  // clearly a fee, even if skip words appear
-        const isSkip = hasWord(rowText, SKIP_WORDS) && !saysFee;
-        const isFee = hasWord(rowText, FEE_WORDS);
+  // ---- Pass 2: keep only rows inside the bill box (Step 7) ----
+  const billBox = findBillBox(rows);
 
-        if (isItems) {
-          itemTotal = price;
-          console.log("DarkLens ITEMS:", rowText, "→", price);
-        } else if (isTotal) {
-          total = price;
-          console.log("DarkLens TOTAL:", rowText, "→", price);
-        } else if (price !== null && price < 0) {
-          discounts.push({ label: rowText, price: price });
-          console.log("DarkLens DISCOUNT:", rowText, "→", price);
-        } else if (isSkip) {
-          console.log("DarkLens skipped:", rowText, "→", price);
-        } else if (isFee) {
-          fees.push({ label: rowText, price: price });
-          console.log("DarkLens FEE:", rowText, "→", price);
-        } else {
-          console.log("DarkLens found:", rowText, "→", price);
-        }
-      }
+  const fees = [];
+  const discounts = [];
+  const seen = new Set();   // "label|price" of rows already counted (Step 6)
+  let total = null;         // if several totals, the LAST one in the bill wins
+  let itemTotal = null;
+
+  for (const row of rows) {
+    const inBill = billBox.contains(row.element);
+
+    if (!inBill) {
+      if (row.kind !== "other") console.log("DarkLens outside bill:", row.rowText, "→", row.price);
+      continue;
+    }
+
+    // Same label + same amount already counted? Then it's a repeat, not a new fee.
+    const key = row.rowText.toLowerCase() + "|" + row.price;
+    if ((row.kind === "fee" || row.kind === "discount") && seen.has(key)) {
+      console.log("DarkLens duplicate:", row.rowText, "→", row.price);
+      continue;
+    }
+    seen.add(key);
+
+    if (row.kind === "items") {
+      itemTotal = row.price;
+      console.log("DarkLens ITEMS:", row.rowText, "→", row.price);
+    } else if (row.kind === "total") {
+      total = row.price;
+      console.log("DarkLens TOTAL:", row.rowText, "→", row.price);
+    } else if (row.kind === "discount") {
+      discounts.push(row);
+      console.log("DarkLens DISCOUNT:", row.rowText, "→", row.price);
+    } else if (row.kind === "skip") {
+      console.log("DarkLens skipped:", row.rowText, "→", row.price);
+    } else if (row.kind === "fee") {
+      fees.push(row);
+      console.log("DarkLens FEE:", row.rowText, "→", row.price);
+    } else {
+      console.log("DarkLens found:", row.rowText, "→", row.price);
     }
   }
 
-  // Add up the fees and the discounts
-  let totalFees = 0;
-  for (const fee of fees) {
-    totalFees = totalFees + fee.price;
-  }
-  totalFees = Math.round(totalFees * 100) / 100;  // 165.94000000000003 → 165.94
+  // ---- Add up and print the summary ----
+  const totalFees = round2(fees.reduce((sum, f) => sum + f.price, 0));
+  const totalDiscounts = round2(discounts.reduce((sum, d) => sum + d.price, 0));
 
-  let totalDiscounts = 0;
-  for (const d of discounts) {
-    totalDiscounts = totalDiscounts + d.price;
-  }
-  totalDiscounts = Math.round(totalDiscounts * 100) / 100;
-
-  // Print the summary
   console.log("===== DarkLens SUMMARY =====");
   console.log("DarkLens fees found:", fees.length);
-  for (const fee of fees) {
-    console.log("DarkLens  •", fee.label.replace(/\s+/g, " "), "→ ₹" + fee.price);
-  }
+  for (const f of fees) console.log("DarkLens  •", f.rowText, "→ ₹" + f.price);
   console.log("DarkLens total fees: ₹" + totalFees);
   console.log("DarkLens discounts found:", discounts.length);
-  for (const d of discounts) {
-    console.log("DarkLens  •", d.label.replace(/\s+/g, " "), "→ ₹" + d.price);
-  }
+  for (const d of discounts) console.log("DarkLens  •", d.rowText, "→ ₹" + d.price);
   console.log("DarkLens total discounts: ₹" + totalDiscounts);
   console.log("DarkLens item total: " + (itemTotal !== null ? "₹" + itemTotal : "not found on this page"));
   console.log("DarkLens you pay: " + (total !== null ? "₹" + total : "not found on this page"));
 
   // Self-check: items + fees + discounts should equal what you pay
   if (itemTotal !== null && total !== null) {
-    const expected = Math.round((itemTotal + totalFees + totalDiscounts) * 100) / 100;
-    const gap = Math.round((total - expected) * 100) / 100;
+    const expected = round2(itemTotal + totalFees + totalDiscounts);
+    const gap = round2(total - expected);
 
     if (Math.abs(gap) <= 1) {
       console.log("DarkLens CHECK ✅ " + itemTotal + " + " + totalFees + " + (" + totalDiscounts + ") = " + expected + " matches ₹" + total);
