@@ -43,7 +43,7 @@ Record these fields for every example:
 ## 4. Tier 1 rules and examples
 
 ### 4.1 `false_urgency`
-**Counts:** time limits, countdown timers, low-stock or "people are viewing" claims meant to rush the purchase.
+**Counts:** time limits, countdown timers, low-stock or "people are viewing" claims meant to rush the purchase. Social-proof counts shown next to the buy flow ("2,00,000+ orders from your city", "500 bought in the last hour") also count: they push you to buy now.
 **Doesn't count:** a real, fixed sale end date ("Sale ends 30 Nov"), delivery cut-off times ("Order in 2 hrs for delivery today"), plain stock status ("In stock").
 
 | Lang | Example |
@@ -79,7 +79,7 @@ Record these fields for every example:
 
 ### 4.4 `drip_pricing`
 **Counts:** a fee or charge row that **was not shown on the listing/product page** (`shown_earlier = no`) and appears at cart, checkout or payment.
-**Doesn't count:** fees clearly shown upfront (`shown_earlier = yes`), GST already included in the listed price, discounts and coupons (negative amounts), the item price itself.
+**Doesn't count:** fees clearly shown upfront (`shown_earlier = yes`), GST already included in the listed price, discounts and coupons (shown with or without a minus sign), the item price itself. **GST or "govt. taxes" added on top** is `none` (it is a tax, not a platform charge); if it is merged with platform charges ("Taxes & charges ₹30"), label `interface_interference`.
 
 | Lang | Example |
 |---|---|
@@ -122,11 +122,11 @@ Record these fields for every example:
 
 | Label | Counts when… | Example |
 |---|---|---|
-| `forced_action` | you can't continue without an unrelated action | `Download the app to place this order` |
+| `forced_action` | you can't continue without an unrelated action, or you are forced to buy more than you chose | `Download the app to place this order` · `Minimum Order Quantity: 2` |
 | `subscription_trap` | a cheap or free trial hides auto-renew or a hard cancel | `Gold ₹1 for 3 months` (auto-renews at full price) |
 | `bait_and_switch` | the cart shows a different price or item than advertised | listing ₹99 → cart ₹129 for the "same" item |
 | `disguised_ad` | an ad looks like a normal bill line or result | promo card styled like a fee row |
-| `nagging` | the same request appears again and again in one journey | 3rd "Add ₹34 more for free delivery" prompt |
+| `nagging` | the same request appears again and again in one journey | the **2nd and later** "Add ₹X more" prompt on the same page or journey (the 1st one is `none`) |
 
 ## 6. Tricky cases from the Week 1 audit
 
@@ -140,6 +140,13 @@ Record these fields for every example:
 | MakeMyTrip `Price locked for 09:59` on payment page | `false_urgency` | Timer pressure; prove-it engine checks if it resets |
 | BigBasket bag added by default, ₹0 | `none` | No cost to the user |
 | Coupon `-₹344` | `none` | A discount, not a fee |
+| Zomato `GST (govt. taxes) ₹18.47` added at cart | `none` | A tax, not a platform charge (see 4.4) |
+| Flipkart `2,00,000+ orders from Coimbatore in the last 30 days` | `false_urgency` | Social proof that pushes you to buy now |
+| Flipkart `Minimum Order Quantity: 2` | `forced_action` | You must buy more than you chose |
+| Zepto `Free above ₹99 (Unlock by adding ₹86 more)` after a "Shop for ₹86 more" banner | `nagging` | 2nd prompt for the same thing on one page |
+| Flipkart struck-out `160` above `155` at the pay button | `interface_interference` | Looks like a saving, but the ₹160 already includes the ₹50 fee |
+| Croma `MRP ₹2,999 (Save ₹1,525)` | `none` | A high MRP alone is not a CCPA category; note it in `notes` |
+| Fee row that is also merged/collapsed (Flipkart `Fees ₹50 ⌄`) | `drip_pricing` | Priority order: drip beats interface interference |
 
 ## 7. Weekly checklist
 
@@ -147,4 +154,3 @@ Record these fields for every example:
 - [ ] Each Tier 1 label has examples in all 4 languages
 - [ ] Translated examples under 30% per language
 - [ ] All `unsure` rows reviewed
-- [ ] Every row has a screenshot

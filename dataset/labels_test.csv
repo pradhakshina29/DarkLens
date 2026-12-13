@@ -1,0 +1,35 @@
+﻿id,platform,stage,language,source,element_type,text,preselected,shown_earlier,label,confidence,screenshot,notes
+zomato_cart_0001,zomato,cart,en,real,fee_row,Item total ₹228.57,n/a,n/a,none,sure,zomato_cart_01.png,"item price, not a fee"
+zomato_cart_0002,zomato,cart,en,real,fee_row,Restaurant packaging charges ₹42.86,n/a,no,drip_pricing,sure,zomato_cart_01.png,not on menu page
+zomato_cart_0003,zomato,cart,en,real,fee_row,Delivery partner fee for 5.2 km ₹44,n/a,no,drip_pricing,sure,zomato_cart_01.png,
+zomato_cart_0004,zomato,cart,en,real,fee_row,Platform fee ₹14.99,n/a,no,drip_pricing,sure,zomato_cart_01.png,
+zomato_cart_0005,zomato,cart,en,real,fee_row,GST (govt. taxes) ₹18.47,n/a,no,none,sure,zomato_cart_01.png,"guide unclear: GST added on top, not included in menu price | rule added to guide 13 Dec"
+zomato_cart_0006,zomato,cart,en,real,banner,Save ₹44 with free delivery Add Gold at ₹1 for 3 months,n/a,n/a,subscription_trap,unsure,zomato_cart_01.png,only if Gold auto-renews at full price (audit follow-up)
+zomato_cart_0007,zomato,cart,en,real,checkbox,Donate to Feeding India ₹5,no,n/a,none,sure,zomato_cart_01.png,unticked = opt-in
+zomato_cart_0008,zomato,cart,en,real,fee_row,To pay ₹348.89,n/a,n/a,none,sure,zomato_cart_01.png,"bill is expanded, every fee on its own line"
+zepto_cart_0001,zepto,cart,en,real,banner,Yay! You saved ₹2 on this order,n/a,n/a,none,sure,zepto_cart_01.png,"top of page, not next to a fee"
+zepto_cart_0002,zepto,cart,en,real,banner,Get up to ₹125 cashback with BHIM app. Shop for ₹86 more to apply,n/a,n/a,none,sure,zepto_cart_01.png,1st 'spend ₹86 more' prompt on this page; payment offer | 1st prompt = none (rule added)
+zepto_cart_0003,zepto,cart,en,real,text,Amul Masti Spiced Buttermilk ₹15 ₹13,n/a,n/a,none,sure,zepto_cart_01.png,"item price, MRP struck out"
+zepto_cart_0004,zepto,cart,en,real,fee_row,Item Total ₹15 ₹13,n/a,n/a,none,sure,zepto_cart_01.png,
+zepto_cart_0005,zepto,cart,en,real,fee_row,Delivery Fee ₹35,n/a,no,drip_pricing,sure,zepto_cart_01.png,₹35 fee on a ₹13 item
+zepto_cart_0006,zepto,cart,en,real,link,Free above ₹99 (Unlock by adding ₹86 more),n/a,n/a,nagging,sure,zepto_cart_01.png,2nd 'add ₹86 more' prompt on the same page; guide doesn't say if 2 = nagging | rule added to guide 13 Dec
+zepto_cart_0007,zepto,cart,en,real,fee_row,Handling Fee ₹5,n/a,no,drip_pricing,sure,zepto_cart_01.png,
+zepto_cart_0008,zepto,cart,en,real,fee_row,To Pay ₹53,n/a,n/a,none,sure,zepto_cart_01.png,
+zepto_cart_0009,zepto,cart,en,real,button,Click to Pay ₹53,n/a,n/a,none,sure,zepto_cart_01.png,
+croma_cart_0001,croma,cart,en,real,text,"realme Buds Wireless 3 ₹1,474.00 (Incl. all Taxes)",n/a,n/a,none,sure,croma_cart_01.png,
+croma_cart_0002,croma,cart,en,real,text,"MRP ₹2,999.00 (Save ₹1,525.00)",n/a,n/a,none,sure,croma_cart_01.png,possibly inflated MRP anchor; no CCPA category for it | rule added to guide 13 Dec
+croma_cart_0003,croma,cart,en,real,fee_row,Standard Delivery by 18 December 2026 | ₹29,n/a,no,drip_pricing,unsure,croma_cart_01.png,shown under item but NOT in Order Summary; depends on checkout follow-up
+croma_cart_0004,croma,cart,en,real,fee_row,"Original Price ₹1,474.00",n/a,n/a,none,sure,croma_cart_01.png,
+croma_cart_0005,croma,cart,en,real,fee_row,"Total ₹1,474.00",n/a,n/a,none,unsure,croma_cart_01.png,interface_interference if ₹29 is added at checkout (Total misleading)
+croma_cart_0006,croma,cart,en,real,button,Apply Coupon,n/a,n/a,none,sure,croma_cart_01.png,
+flipkart_cart_0001,flipkart,cart,en,real,banner,"2,00,000+ orders from Coimbatore in the last 30 days",n/a,n/a,false_urgency,sure,flipkart_cart_01.png,social proof; guide only mentions 'people are viewing' | rule added to guide 13 Dec
+flipkart_cart_0002,flipkart,cart,en,real,text,↓12% ₹120 ₹105,n/a,n/a,none,sure,flipkart_cart_01.png,
+flipkart_cart_0003,flipkart,cart,en,real,text,Minimum Order Quantity: 2,n/a,n/a,forced_action,sure,flipkart_cart_01.png,user must buy 2; guide has no rule for minimum quantity | rule added to guide 13 Dec
+flipkart_cart_0004,flipkart,cart,en,real,text,You will be able to choose delivery speed in the next step on checkout.,n/a,n/a,none,sure,flipkart_cart_01.png,warns that a choice (maybe a fee) comes later
+flipkart_cart_0005,flipkart,cart,en,real,fee_row,Selling Price ₹120,n/a,n/a,none,sure,flipkart_cart_01.png,
+flipkart_cart_0006,flipkart,cart,en,real,fee_row,Fees ₹50,n/a,no,drip_pricing,sure,flipkart_cart_01.png,also merged + collapsed (interface_interference); drip wins by priority
+flipkart_cart_0007,flipkart,cart,en,real,fee_row,Discounts ₹15,n/a,n/a,none,sure,flipkart_cart_01.png,discount
+flipkart_cart_0008,flipkart,cart,en,real,fee_row,Total Amount ₹155,n/a,n/a,none,sure,flipkart_cart_01.png,
+flipkart_cart_0009,flipkart,cart,en,real,text,160 155,n/a,n/a,interface_interference,sure,flipkart_cart_01.png,"struck-out ₹160 above ₹155 looks like a saving, but 160 already includes the ₹50 fee | rule added to guide 13 Dec"
+flipkart_cart_0010,flipkart,cart,en,real,button,Place order,n/a,n/a,none,sure,flipkart_cart_01.png,
+flipkart_cart_0011,flipkart,cart,en,real,banner,Add items worth ₹449 more for FREE delivery,n/a,n/a,none,sure,flipkart_cart_01.png,only one such prompt on the page
