@@ -87,7 +87,7 @@ const FEE_WORDS = ["fee", "charge", "delivery", "handling", "packaging", "platfo
 const TOTAL_WORDS = ["total amount", "to pay", "grand total", "amount payable", "order total", "you pay",
                      "total due", "net amount", "net payable", "total payable", "amount to pay",
                      "final amount", "bill total", "total",
-                     "कुल राशि", "भुगतान", "மொத்தத் தொகை", "செலுத்த வேண்டியது"];
+                     "कुल राशि", "कुल भुगतान", "மொத்தத் தொகை", "செலுத்த வேண்டியது"];
 
 // Words that mean "this is the price of the items, before fees"
 const ITEM_WORDS = ["item total", "item", "subtotal", "sub total", "total mrp", "cart total", "bag total",
@@ -186,7 +186,7 @@ const STORAGE_KEY = "darklens:" + location.hostname.replace(/^www\./, "");
 const MAX_AGE_HOURS = 6;
 
 // Buttons that mean "this is a product page"
-const BUY_BUTTON = /add to (cart|bag|basket)|buy now|add to trolley/i;
+const BUY_BUTTON = /add to (cart|bag|basket)|buy now|add to trolley|कार्ट में जोड़ें|अभी खरीदें|கார்ட்டில் சேர்|இப்போது வாங்கு/i;
 
 // Buttons that mean "this is the checkout / payment page"
 const CHECKOUT_BUTTON = /place (your )?order|proceed to (buy|checkout|pay)|continue to payment|make payment|^pay\s*₹/i;

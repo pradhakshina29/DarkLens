@@ -41,7 +41,7 @@ function elementType(el, text, priceRow) {
   const role = el.getAttribute("role") || "";
   if (tag === "INPUT" && el.type === "checkbox" || role === "checkbox") return "checkbox";
   if (tag === "INPUT" && el.type === "radio" || role === "radio") return "radio";
-  if (TIMER.test(text)) return "timer";
+  if (TIMER.test(text) && !/^0:00$/.test(text.trim())) return "timer";  // "0:00" is a video player, not a countdown
   if (priceRow && ["fee", "items", "total", "discount"].includes(priceRow.kind)) return "fee_row";
   if (tag === "BUTTON" || role === "button" || (tag === "INPUT" && el.type === "submit")) return "button";
   if (tag === "A") return "link";
@@ -52,7 +52,7 @@ function elementType(el, text, priceRow) {
 }
 
 // ---- Suggested label (a hint for the human, never the final label) ----
-const URGENCY = /குறுகிய கால|சில மட்டுமே|மட்டுமே உள்ளது|सीमित समय|केवल \d+|बचे हैं|limited time deal|only \d+ left|\b\d+ left\b|jaldi|sirf \d+|few left|hurry|selling fast|ends in|ending soon|limited time|\d[\d,+]* (people|others|users) (are )?(viewing|looking|bought)|orders? from .* in the last|in high demand|सिर्फ|जल्दी|மட்டுமே|விரைவில்/i;
+const URGENCY = /lightning deal|deal of the day|लाइटनिंग डील|मर्यादित वेळेची|மின்னல் டீல்|குறுகிய கால|சில மட்டுமே|மட்டுமே உள்ளது|सीमित समय|केवल \d+|बचे हैं|limited time deal|only \d+ left|\b\d+ left\b|jaldi|sirf \d+|few left|hurry|selling fast|ends in|ending soon|limited time|\d[\d,+]* (people|others|users) (are )?(viewing|looking|bought)|orders? from .* in the last|in high demand|सिर्फ|जल्दी|மட்டுமே|விரைவில்/i;
 const SHAME = /no,? thanks?,? i|i don'?t (want|care|like|need)|i'?d rather|i prefer (paying|to pay)|nahi chahiye|venaam|வேண்டாம்|नहीं,/i;
 const DOUBLE_NEG = /(uncheck|untick|deselect)[^.]*(don'?t|not|skip)|(don'?t|not)[^.]*(uncheck|untick)|untick mat/i;
 const FORCED = /download (the )?app to|login to (continue|view)|sign ?up to (see|continue)/i;
@@ -81,7 +81,8 @@ function suggestLabel(item, nudgeCount) {
 // ---- Collect everything ----
 function collectElements() {
   const host = location.hostname.replace(/^www\./, "");
-  const platform = host.split(".")[0];
+  // "in.bookmyshow.com" → "bookmyshow", "www.amazon.in" → "amazon"
+  const platform = host.split(".").filter(p => !["www", "in", "m", "com", "co"].includes(p))[0] || host;
   const items = [];
   const seen = new Set();
   const priceTexts = [];
