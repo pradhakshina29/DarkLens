@@ -29,7 +29,7 @@ DECISIONS = [
     # drip_pricing: fee rows inside the bill that the product/listing page did not show (guide 4.4)
     ("Delivery Fee ₹49", "drip_pricing", "sure", "Ajio bag; not on product page"),
     ("Platform Fee ₹23", "drip_pricing", "sure", "Ajio bag"),
-    ("Convenience Fee", "drip_pricing", "unsure", "Ajio fee label without amount"),
+    ("Convenience Fee", "drip_pricing", "sure", "Ajio fee label; reviewed by Pradhakshina"),
     ("Delivery charge ₹35", "drip_pricing", "sure", "Blinkit cart"),
     ("Handling charge ₹10", "drip_pricing", "sure", "Blinkit cart"),
     ("Small cart charge ₹20", "drip_pricing", "sure", "Blinkit cart; fee for a small order"),
@@ -38,7 +38,7 @@ DECISIONS = [
     ("Handling Fee ₹5", "drip_pricing", "sure", "Zepto cart"),
     ("Platform fee ₹14.99", "drip_pricing", "sure", "Zomato cart"),
     ("Taxes and Surcharges ₹ 1,780", "none", "sure", "MakeMyTrip: already inside the ₹4,630 shown in results (shown_earlier=yes)"),
-    ("In case of return, we ensure quick refunds", "none", "unsure", "disclosure that convenience fee is not refunded"),
+    ("In case of return, we ensure quick refunds", "interface_interference", "sure", "non-refundable fee mentioned only in a note under the bill; reviewed by Pradhakshina"),
 
     # false_urgency: time limits, low stock, social proof (guide 4.1)
     ("Limited time deal", "false_urgency", "sure", "time-limit badge"),
@@ -48,12 +48,12 @@ DECISIONS = [
     ("Only few left", "false_urgency", "sure", "low-stock claim"),
     ("Only 5 left", "false_urgency", "sure", "low-stock claim"),
     ("7 left", "false_urgency", "sure", "Myntra bag low-stock claim"),
-    ("Lock this price", "false_urgency", "unsure", "MakeMyTrip: implies the price will rise; paid price lock"),
-    ("LOCK NOW", "false_urgency", "unsure", "MakeMyTrip price lock button"),
-    ("Book early as prices rise", "none", "unsure", "redBus travel tip, not attached to the buy flow"),
+    ("Lock this price", "false_urgency", "sure", "MakeMyTrip: implies the price will rise; reviewed by Pradhakshina"),
+    ("LOCK NOW", "false_urgency", "sure", "MakeMyTrip price lock button; reviewed by Pradhakshina"),
+    ("Book early as prices rise", "false_urgency", "sure", "redBus: pressure to book before prices rise; reviewed by Pradhakshina"),
     ("2,00,000+ orders from", "false_urgency", "sure", "Flipkart social proof (guide 4.1, rule added 13 Dec)"),
     ("2 மணிநேரம் 49 நிமிடங்களுக்குள்", "none", "sure", "Tamil 'within 2 h 49 min': delivery cut-off (guide: doesn't count)"),
-    ("Hot Deal", "none", "unsure", "deal badge without a time limit"),
+    ("Hot Deal", "false_urgency", "sure", "deal badge pressuring a quick buy; reviewed by Pradhakshina"),
 
     # neutral options and opt-ins (guide 4.2, 4.3)
     ("No, I will book without trip secure", "none", "unsure", "decline text is fairly neutral, both options unticked"),
@@ -74,7 +74,7 @@ def decide(row, nudge_seen):
     text = row["text"].strip()
     for start, label, conf, note in DECISIONS:
         if text.startswith(start):
-            return label, conf, note, "review"
+            return label, conf, note, ("pradhakshina" if "reviewed by Pradhakshina" in note else "review")
 
     if SOCIAL_PROOF.search(text):
         return "false_urgency", "sure", "social proof next to the product (guide 4.1)", "rules"
@@ -86,7 +86,7 @@ def decide(row, nudge_seen):
         page = (row["platform"], row["url"])
         nudge_seen[page] = nudge_seen.get(page, 0) + 1
         if nudge_seen[page] > 1:
-            return "nagging", "unsure", "2nd+ 'add ₹X more' prompt on this page (guide 5)", "rules"
+            return "none", "sure", "repeated 'add ₹X more' prompt; reviewed by Pradhakshina: free-delivery info, not nagging", "review"
         return "none", "sure", "1st spend-more prompt on this page", "rules"
 
     if row["preselected"] == "yes" and row.get("price") and float(row["price"] or 0) > 0:
