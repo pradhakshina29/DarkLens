@@ -80,16 +80,19 @@ function findLabelOnSameLine(element) {
 }
 
 // Words that usually mean "this is a fee or charge"
-const FEE_WORDS = ["fee", "charge", "delivery", "handling", "packaging", "platform", "convenience", "tax", "gst"];
+const FEE_WORDS = ["fee", "charge", "delivery", "handling", "packaging", "platform", "convenience", "tax", "gst",
+                   "शुल्क", "डिलीवरी", "कर", "கட்டணம்", "டெலிவரி", "வரி"];
 
 // Words that usually mean "this is the final amount you pay"
 const TOTAL_WORDS = ["total amount", "to pay", "grand total", "amount payable", "order total", "you pay",
                      "total due", "net amount", "net payable", "total payable", "amount to pay",
-                     "final amount", "bill total", "total"];
+                     "final amount", "bill total", "total",
+                     "कुल राशि", "भुगतान", "மொத்தத் தொகை", "செலுத்த வேண்டியது"];
 
 // Words that mean "this is the price of the items, before fees"
 const ITEM_WORDS = ["item total", "item", "subtotal", "sub total", "total mrp", "cart total", "bag total",
-                    "original price", "selling price"];
+                    "original price", "selling price",
+                    "सबटोटल", "उप-योग", "आइटम", "மொத்தம் (", "பொருள்)", "பொருட்கள்)"];
 
 // "Add items worth ₹449 more for FREE delivery": a nudge to spend more, not part of the bill
 const NUDGE = /add (items )?worth|more for free|unlock by adding|shop for .* more/i;
@@ -104,7 +107,10 @@ const SKIP_WORDS = ["save", "saved", "saving", "offer", "discount", "coupon", "c
 // "Platform Fee" → yes, "Feeding India" → no.
 // Also allows plurals: "fees", "charges", "taxes"
 function hasWord(text, words) {
-  return words.some(word => new RegExp("\\b" + word + "(s|es)?\\b", "i").test(text));
+  return words.some(word =>
+    /[^\x00-\x7F]/.test(word)
+      ? text.includes(word)  // Hindi / Tamil: \b only works for English letters, so just look for the word
+      : new RegExp("\\b" + word + "(s|es)?\\b", "i").test(text));
 }
 
 // True if the element is actually visible to the user
