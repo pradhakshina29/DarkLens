@@ -308,6 +308,10 @@ function scanPage() {
     if (["SCRIPT", "STYLE", "NOSCRIPT"].includes(element.tagName)) continue;
     if (element.closest("#darklens-badge")) continue;  // skip our own badge
 
+    // Skip crossed-out prices (old MRP like ~~₹15~~), they are not what you pay
+    const struck = getComputedStyle(element).textDecorationLine.includes("line-through");
+    if (struck || element.closest("s, del, strike")) continue;
+
     const text = element.innerText;
     if (!text || !text.includes("₹")) continue;
 
