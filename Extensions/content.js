@@ -85,7 +85,7 @@ const TOTAL_WORDS = ["total amount", "to pay", "grand total", "amount payable", 
                      "final amount", "bill total", "total"];
 
 // Words that mean "this is the price of the items, before fees"
-const ITEM_WORDS = ["item total", "item", "subtotal", "sub total", "total mrp", "cart total", "bag total"];
+const ITEM_WORDS = ["item total", "item", "subtotal", "sub total", "total mrp", "cart total", "bag total","original price"];
 
 // Words that mean money SAVED, never the total (e.g. "Total savings ₹200")
 const SAVING_WORDS = ["save", "saved", "saving"];
