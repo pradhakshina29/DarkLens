@@ -85,7 +85,11 @@ const TOTAL_WORDS = ["total amount", "to pay", "grand total", "amount payable", 
                      "final amount", "bill total", "total"];
 
 // Words that mean "this is the price of the items, before fees"
-const ITEM_WORDS = ["item total", "item", "subtotal", "sub total", "total mrp", "cart total", "bag total","original price"];
+const ITEM_WORDS = ["item total", "item", "subtotal", "sub total", "total mrp", "cart total", "bag total",
+                    "original price", "selling price"];
+
+// "Add items worth ₹449 more for FREE delivery": a nudge to spend more, not part of the bill
+const NUDGE = /add (items )?worth|more for free|unlock by adding|shop for .* more/i;
 
 // Words that mean money SAVED, never the total (e.g. "Total savings ₹200")
 const SAVING_WORDS = ["save", "saved", "saving"];
@@ -115,6 +119,8 @@ function isVisible(element) {
 function classifyRow(rowText, price) {
   const saysFee = hasWord(rowText, ["fee", "charge"]);  // clearly a fee, even if skip words appear
 
+  if (NUDGE.test(rowText)) return "skip";
+  if (hasWord(rowText, ["discount"])) return "discount";  // Flipkart shows "Discounts ₹15" without a minus
   if (hasWord(rowText, ITEM_WORDS)) return "items";
   if (hasWord(rowText, TOTAL_WORDS) && !hasWord(rowText, SAVING_WORDS)) return "total";
   if (price !== null && price < 0) return "discount";
@@ -332,9 +338,13 @@ function scanPage() {
     rowText = rowText.replace(/\s+/g, " ").trim();
 
     // Some sites put "₹" and "118" in separate boxes, so try the row too
-    const price = parsePrice(text) ?? parsePrice(rowText);
+    let price = parsePrice(text) ?? parsePrice(rowText);
+    const kind = classifyRow(rowText, price);
 
-    rows.push({ element, rowText, price, kind: classifyRow(rowText, price) });
+    // A discount always lowers the bill, even if the site shows it without a minus sign
+    if (kind === "discount" && price > 0) price = -price;
+
+    rows.push({ element, rowText, price, kind });
   }
 
   // ---- Which page is this? (Step 9) ----
@@ -417,7 +427,7 @@ function scanPage() {
     ];
     if (itemTotal && total !== null) {
       const pct = round2(((total - itemTotal) / itemTotal) * 100);
-      lines.push("⚠️ +" + pct + "% over item price (₹" + itemTotal + ")");
+      lines.push("⚠️ " + (pct >= 0 ? "+" : "") + pct + "% over item price (₹" + itemTotal + ")");
     }
     showBadge(lines);
   }
