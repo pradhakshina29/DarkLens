@@ -219,6 +219,7 @@ function findProductPrice(rows) {
 
 // Product page → remember the price
 function rememberProductPrice(row) {
+  if (!chrome.runtime?.id) return;  // extension was reloaded: this old copy can't use storage
   const record = {
     price: row.price,
     title: document.title.slice(0, 80),
@@ -238,6 +239,7 @@ async function compareWithProductPage(total, itemTotal, totalFees) {
     console.log("DarkLens JOURNEY: items ₹" + itemTotal + " → you pay ₹" + total + " (+₹" + extra + ", +" + pct + "%)");
   }
 
+  if (!chrome.runtime?.id) return;  // extension was reloaded: this old copy can't use storage
   const data = await chrome.storage.local.get(STORAGE_KEY);
   const product = data[STORAGE_KEY];
 
@@ -277,6 +279,22 @@ function showBadge(lines) {
     document.body.appendChild(badge);
   }
   badge.innerText = lines.join("\n");
+}
+
+// Draw a coloured outline around a row on the page
+function highlight(element, color) {
+  const row = element.parentElement || element;
+  row.style.outline = "2px solid " + color;
+  row.style.outlineOffset = "2px";
+  row.dataset.darklens = "1";   // mark it so we can remove the outline later
+}
+
+// Remove all outlines from the last scan
+function clearHighlights() {
+  for (const el of document.querySelectorAll("[data-darklens]")) {
+    el.style.outline = "";
+    delete el.dataset.darklens;
+  }
 }
 
 console.log("DarkLens is running on this page!");
@@ -327,6 +345,7 @@ function scanPage() {
 
   // ---- Pass 2: keep only rows inside the bill box (Step 7) ----
   const billBox = findBillBox(rows);
+  clearHighlights();
 
   const fees = [];
   const discounts = [];
@@ -355,6 +374,7 @@ function scanPage() {
       console.log("DarkLens ITEMS:", row.rowText, "→", row.price);
     } else if (row.kind === "total") {
       total = row.price;
+      highlight(row.element, "#22c55e");  // green = what you pay
       console.log("DarkLens TOTAL:", row.rowText, "→", row.price);
     } else if (row.kind === "discount") {
       discounts.push(row);
@@ -363,6 +383,7 @@ function scanPage() {
       console.log("DarkLens skipped:", row.rowText, "→", row.price);
     } else if (row.kind === "fee") {
       fees.push(row);
+      highlight(row.element, "#ef4444");  // red = fee
       console.log("DarkLens FEE:", row.rowText, "→", row.price);
     } else {
       console.log("DarkLens found:", row.rowText, "→", row.price);
