@@ -263,6 +263,22 @@ async function compareWithProductPage(total, itemTotal, totalFees) {
   }
 }
 
+
+// Show a small box in the bottom-right corner of the page
+function showBadge(lines) {
+  let badge = document.getElementById("darklens-badge");
+  if (!badge) {
+    badge = document.createElement("div");
+    badge.id = "darklens-badge";
+    badge.style.cssText =
+      "position:fixed; bottom:16px; right:16px; z-index:2147483647;" +
+      "background:#1e1e2e; color:#fff; padding:10px 14px; border-radius:10px;" +
+      "font:13px/1.5 Arial, sans-serif; box-shadow:0 4px 12px rgba(0,0,0,.3); max-width:280px;";
+    document.body.appendChild(badge);
+  }
+  badge.innerText = lines.join("\n");
+}
+
 console.log("DarkLens is running on this page!");
 
 function scanPage() {
@@ -272,6 +288,7 @@ function scanPage() {
   for (const element of document.querySelectorAll("*")) {
     // Skip code blocks: <script> and <style> can contain ₹ inside the page's data
     if (["SCRIPT", "STYLE", "NOSCRIPT"].includes(element.tagName)) continue;
+    if (element.closest("#darklens-badge")) continue;  // skip our own badge
 
     const text = element.innerText;
     if (!text || !text.includes("₹")) continue;
@@ -365,6 +382,20 @@ function scanPage() {
   console.log("DarkLens total discounts: ₹" + totalDiscounts);
   console.log("DarkLens item total: " + (itemTotal !== null ? "₹" + itemTotal : "not found on this page"));
   console.log("DarkLens you pay: " + (total !== null ? "₹" + total : "not found on this page"));
+
+  // ---- On-page badge ----
+  if (total !== null || fees.length > 0) {
+    const lines = [
+      "🔍 DarkLens",
+      "Fees: " + fees.length + " (₹" + totalFees + ")",
+      "You pay: " + (total !== null ? "₹" + total : "?")
+    ];
+    if (itemTotal && total !== null) {
+      const pct = round2(((total - itemTotal) / itemTotal) * 100);
+      lines.push("⚠️ +" + pct + "% over item price (₹" + itemTotal + ")");
+    }
+    showBadge(lines);
+  }
 
   // ---- Journey (Step 9): compare with the remembered product price ----
   if (pageType === "checkout" && total !== null) {
