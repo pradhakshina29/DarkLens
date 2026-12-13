@@ -1,7 +1,7 @@
 // Takes text like "Buy at ₹1,314" and returns 1314.
 // Keeps the minus sign: "-₹59" returns -59
 function parsePrice(text) {
-  const match = text.match(/([-\u2212])?\s*₹\s*([\d,]+(?:\.\d+)?)/);
+  const match = text.match(/([-\u2212])?₹\s*([\d,]+(?:\.\d+)?)/);  // minus must touch ₹: "Boneless - ₹209" is not negative
 
   if (!match) {
     return null; // no number found
@@ -419,6 +419,10 @@ function scanPage() {
   console.log("DarkLens you pay: " + (total !== null ? "₹" + total : "not found on this page"));
 
   // ---- On-page badge ----
+  // Nothing to show (listing page, or the site changed page without reloading)? Remove the old badge.
+  if (total === null && fees.length === 0) {
+    document.getElementById("darklens-badge")?.remove();
+  }
   if (total !== null || fees.length > 0) {
     const lines = [
       "🔍 DarkLens",

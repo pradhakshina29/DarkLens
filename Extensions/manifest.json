@@ -1,12 +1,33 @@
 {
   "manifest_version": 3,
   "name": "DarkLens",
-  "version": "0.2",
-  "permissions": ["storage"],
+  "version": "0.4",
+  "permissions": [
+    "storage"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://*/*"],
-      "js": ["content.js"]
+      "matches": [
+        "https://*/*"
+      ],
+      "js": [
+        "content.js",
+        "collect.js"
+      ]
     }
-  ]
+  ],
+  "action": {
+    "default_title": "DarkLens: collect this page (Ctrl+Shift+Y)"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Collect this page"
+    }
+  }
 }
