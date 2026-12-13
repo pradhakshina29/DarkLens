@@ -10,7 +10,10 @@ function parsePrice(text) {
   const numberText = match[2].replace(/,/g, ""); // "1,314" → "1314"
   const number = parseFloat(numberText);         // "1314" → 1314
 
-  return match[1] ? -number : number;            // minus sign found → make it negative
+  // Minus touching ₹ ("-₹59"), or the text starts with a minus ("- ₹800" on Myntra).
+  // A dash in the middle of a name ("Boneless - ₹209") is not a minus.
+  const negative = match[1] || /^\s*[-\u2212]\s*₹/.test(text);
+  return negative ? -number : number;
 }
 
 // Counts how many ₹ signs a piece of text has
@@ -419,11 +422,12 @@ function scanPage() {
   console.log("DarkLens you pay: " + (total !== null ? "₹" + total : "not found on this page"));
 
   // ---- On-page badge ----
-  // Nothing to show (listing page, or the site changed page without reloading)? Remove the old badge.
-  if (total === null && fees.length === 0) {
+  // No bill on this page (listing page, or the site changed page without reloading)? Remove the old badge.
+  // Fees without a total are not a bill (e.g. "Cancellation fee starts at ₹1,500" in fare rules)
+  if (total === null) {
     document.getElementById("darklens-badge")?.remove();
   }
-  if (total !== null || fees.length > 0) {
+  if (total !== null) {
     const lines = [
       "🔍 DarkLens",
       "Fees: " + fees.length + " (₹" + totalFees + ")",
