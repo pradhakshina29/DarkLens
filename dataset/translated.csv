@@ -1,93 +1,93 @@
 ﻿id,platform,stage,language,source,element_type,text,preselected,shown_earlier,label,confidence,screenshot,notes,suggested_label,suggested_reason,price,kind,in_bill,struck,font_size,font_weight,color,bg_color,opacity,x,y,width,height,url,annotator
-translated_20261223_0001,translated,,hi,translated,text,"नहीं, मैं पूरी कीमत देना पसंद करूँगा",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I'd rather pay full price",,,,,,,,,,,,,,,,,claude
-translated_20261223_0002,translated,,ta,translated,text,"வேண்டாம், நான் முழு விலையே கொடுக்கிறேன்",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I'd rather pay full price",,,,,,,,,,,,,,,,,claude
-translated_20261223_0003,translated,,mixed,translated,text,"No thanks, mujhe full price hi dena hai",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I'd rather pay full price",,,,,,,,,,,,,,,,,claude
-translated_20261223_0004,translated,,hi,translated,text,"नहीं, मुझे पैसे बचाना पसंद नहीं",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I don't like saving money",,,,,,,,,,,,,,,,,claude
-translated_20261223_0005,translated,,ta,translated,text,"வேண்டாம், எனக்குப் பணம் சேமிக்கப் பிடிக்காது",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I don't like saving money",,,,,,,,,,,,,,,,,claude
-translated_20261223_0006,translated,,mixed,translated,text,"Venaam, enakku money save panna pidikkadhu",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I don't like saving money",,,,,,,,,,,,,,,,,claude
-translated_20261223_0007,translated,,hi,translated,text,"नहीं, मुझे छूट नहीं चाहिए",n/a,n/a,confirm_shaming,unsure,,"EN: No, I don't want a discount",,,,,,,,,,,,,,,,,claude
-translated_20261223_0008,translated,,ta,translated,text,"வேண்டாம், எனக்குத் தள்ளுபடி தேவையில்லை",n/a,n/a,confirm_shaming,unsure,,"EN: No, I don't want a discount",,,,,,,,,,,,,,,,,claude
-translated_20261223_0009,translated,,mixed,translated,text,"Nahi, mujhe discount nahi chahiye",n/a,n/a,confirm_shaming,unsure,,"EN: No, I don't want a discount",,,,,,,,,,,,,,,,,claude
-translated_20261223_0010,translated,,hi,translated,text,"नहीं, मैं जोखिम उठाने को तैयार हूँ",n/a,n/a,confirm_shaming,unsure,,"EN: No, I'll take the risk",,,,,,,,,,,,,,,,,claude
-translated_20261223_0011,translated,,ta,translated,text,"வேண்டாம், ஆபத்தை நானே ஏற்கிறேன்",n/a,n/a,confirm_shaming,unsure,,"EN: No, I'll take the risk",,,,,,,,,,,,,,,,,claude
-translated_20261223_0012,translated,,mixed,translated,text,"Nahi, main risk le lunga",n/a,n/a,confirm_shaming,unsure,,"EN: No, I'll take the risk",,,,,,,,,,,,,,,,,claude
-translated_20261223_0013,translated,,hi,translated,text,मुझे अपनी यात्रा की सुरक्षा की परवाह नहीं,n/a,n/a,confirm_shaming,unsure,,EN: I don't care about protecting my trip,,,,,,,,,,,,,,,,,claude
-translated_20261223_0014,translated,,ta,translated,text,என் பயணத்தின் பாதுகாப்பு பற்றி எனக்குக் கவலையில்லை,n/a,n/a,confirm_shaming,unsure,,EN: I don't care about protecting my trip,,,,,,,,,,,,,,,,,claude
-translated_20261223_0015,translated,,mixed,translated,text,Trip safety pathi enakku kavalai illa,n/a,n/a,confirm_shaming,unsure,,EN: I don't care about protecting my trip,,,,,,,,,,,,,,,,,claude
-translated_20261223_0016,translated,,hi,translated,text,"नहीं, मुझे अच्छे ऑफ़र पसंद नहीं",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I don't like good deals",,,,,,,,,,,,,,,,,claude
-translated_20261223_0017,translated,,ta,translated,text,"வேண்டாம், நல்ல சலுகைகள் எனக்குப் பிடிக்காது",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I don't like good deals",,,,,,,,,,,,,,,,,claude
-translated_20261223_0018,translated,,hi,translated,text,"नहीं, मुझे मुफ़्त डिलीवरी पसंद नहीं",n/a,n/a,confirm_shaming,unsure,,"EN: No, I hate free delivery",,,,,,,,,,,,,,,,,claude
-translated_20261223_0019,translated,,ta,translated,text,"வேண்டாம், இலவச டெலிவரி எனக்குப் பிடிக்காது",n/a,n/a,confirm_shaming,unsure,,"EN: No, I hate free delivery",,,,,,,,,,,,,,,,,claude
-translated_20261223_0020,translated,,mixed,translated,text,"Free delivery venaam, I like paying more",n/a,n/a,confirm_shaming,unsure,,"EN: No, I hate free delivery",,,,,,,,,,,,,,,,,claude
-translated_20261223_0021,translated,,hi,translated,text,"नहीं, मैं यह ऑफ़र गँवा दूँगा",n/a,n/a,confirm_shaming,unsure,,"EN: No, I'll miss out on this offer",,,,,,,,,,,,,,,,,claude
-translated_20261223_0022,translated,,ta,translated,text,"வேண்டாம், இந்தச் சலுகையை இழக்கிறேன்",n/a,n/a,confirm_shaming,unsure,,"EN: No, I'll miss out on this offer",,,,,,,,,,,,,,,,,claude
-translated_20261223_0023,translated,,hi,translated,text,"नहीं, मैं ज़रूरतमंद बच्चों की मदद नहीं करना चाहता",n/a,n/a,confirm_shaming,unsure,,"EN: No, I don't want to help children in need",,,,,,,,,,,,,,,,,claude
-translated_20261223_0024,translated,,ta,translated,text,"வேண்டாம், ஏழைக் குழந்தைகளுக்கு உதவ விருப்பமில்லை",n/a,n/a,confirm_shaming,unsure,,"EN: No, I don't want to help children in need",,,,,,,,,,,,,,,,,claude
-translated_20261223_0025,translated,,mixed,translated,text,"Nahi, bachchon ki madad nahi karni",n/a,n/a,confirm_shaming,unsure,,"EN: No, I don't want to help children in need",,,,,,,,,,,,,,,,,claude
-translated_20261223_0026,translated,,hi,translated,text,"नहीं, मुझे अच्छा दिखने की ज़रूरत नहीं",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I don't need to look good",,,,,,,,,,,,,,,,,claude
-translated_20261223_0027,translated,,ta,translated,text,"வேண்டாம், நான் அழகாகத் தெரிய வேண்டியதில்லை",n/a,n/a,confirm_shaming,unsure,,"EN: No thanks, I don't need to look good",,,,,,,,,,,,,,,,,claude
-translated_20261223_0028,translated,,hi,translated,text,अगर आप बीमा छोड़ना नहीं चाहते तो इस बॉक्स को अनचेक करें,n/a,n/a,trick_question,unsure,,EN: Uncheck this box if you do not want to skip insurance,,,,,,,,,,,,,,,,,claude
-translated_20261223_0029,translated,,ta,translated,text,காப்பீட்டைத் தவிர்க்க விரும்பவில்லை என்றால் இந்தத் தேர்வை நீக்கவும்,n/a,n/a,trick_question,unsure,,EN: Uncheck this box if you do not want to skip insurance,,,,,,,,,,,,,,,,,claude
-translated_20261223_0030,translated,,mixed,translated,text,Insurance skip nahi karna hai toh box untick karo,n/a,n/a,trick_question,unsure,,EN: Uncheck this box if you do not want to skip insurance,,,,,,,,,,,,,,,,,claude
-translated_20261223_0031,translated,,hi,translated,text,अगर आप ऑफ़र नहीं पाना चाहते तो यहाँ टिक करें,n/a,n/a,trick_question,unsure,,EN: Tick here if you do not want to receive offers,,,,,,,,,,,,,,,,,claude
-translated_20261223_0032,translated,,ta,translated,text,சலுகைகளைப் பெற விரும்பவில்லை என்றால் இங்கே டிக் செய்யவும்,n/a,n/a,trick_question,unsure,,EN: Tick here if you do not want to receive offers,,,,,,,,,,,,,,,,,claude
-translated_20261223_0033,translated,,mixed,translated,text,Offers vendam na inga tick pannunga,n/a,n/a,trick_question,unsure,,EN: Tick here if you do not want to receive offers,,,,,,,,,,,,,,,,,claude
-translated_20261223_0034,translated,,hi,translated,text,अगर आप लाभ खोना नहीं चाहते तो अनटिक न करें,n/a,n/a,trick_question,unsure,,EN: Do not untick if you do not want to lose benefits,,,,,,,,,,,,,,,,,claude
-translated_20261223_0035,translated,,ta,translated,text,பலன்களை இழக்க விரும்பவில்லை என்றால் தேர்வை நீக்க வேண்டாம்,n/a,n/a,trick_question,unsure,,EN: Do not untick if you do not want to lose benefits,,,,,,,,,,,,,,,,,claude
-translated_20261223_0036,translated,,mixed,translated,text,Benefits miss panna vendam na untick pannadheenga,n/a,n/a,trick_question,unsure,,EN: Do not untick if you do not want to lose benefits,,,,,,,,,,,,,,,,,claude
-translated_20261223_0037,translated,,hi,translated,text,अगर आप नहीं चाहते कि हम ऑफ़र भेजना बंद करें तो इसे खाली छोड़ें,n/a,n/a,trick_question,unsure,,EN: Leave this unticked if you don't want us to stop sending offers,,,,,,,,,,,,,,,,,claude
-translated_20261223_0038,translated,,ta,translated,text,நாங்கள் சலுகைகள் அனுப்புவதை நிறுத்த வேண்டாம் என்றால் இதை டிக் செய்யாதீர்கள்,n/a,n/a,trick_question,unsure,,EN: Leave this unticked if you don't want us to stop sending offers,,,,,,,,,,,,,,,,,claude
-translated_20261223_0039,translated,,hi,translated,text,"जारी रखने पर आपको ऑफ़र मिलेंगे, जब तक आप मना न करें",n/a,n/a,trick_question,unsure,,EN: By continuing you agree to receive offers unless you tell us not to,,,,,,,,,,,,,,,,,claude
-translated_20261223_0040,translated,,ta,translated,text,"நீங்கள் மறுக்காவிட்டால், தொடர்வதன் மூலம் சலுகைகளைப் பெற ஒப்புக்கொள்கிறீர்கள்",n/a,n/a,trick_question,unsure,,EN: By continuing you agree to receive offers unless you tell us not to,,,,,,,,,,,,,,,,,claude
-translated_20261223_0041,translated,,hi,translated,text,"जल्दी करें, सिर्फ़ 1 बचा है!",n/a,n/a,false_urgency,unsure,,"EN: Hurry, only 1 left!",,,,,,,,,,,,,,,,,claude
-translated_20261223_0042,translated,,ta,translated,text,"சீக்கிரம், 1 மட்டுமே உள்ளது!",n/a,n/a,false_urgency,unsure,,"EN: Hurry, only 1 left!",,,,,,,,,,,,,,,,,claude
-translated_20261223_0043,translated,,mixed,translated,text,"Jaldi karo, sirf 1 left!",n/a,n/a,false_urgency,unsure,,"EN: Hurry, only 1 left!",,,,,,,,,,,,,,,,,claude
-translated_20261223_0044,translated,,hi,translated,text,5 लोग अभी इसे देख रहे हैं,n/a,n/a,false_urgency,unsure,,EN: 5 people are viewing this right now,,,,,,,,,,,,,,,,,claude
-translated_20261223_0045,translated,,ta,translated,text,5 பேர் இப்போது இதைப் பார்க்கிறார்கள்,n/a,n/a,false_urgency,unsure,,EN: 5 people are viewing this right now,,,,,,,,,,,,,,,,,claude
-translated_20261223_0046,translated,,mixed,translated,text,5 log abhi isse dekh rahe hain,n/a,n/a,false_urgency,unsure,,EN: 5 people are viewing this right now,,,,,,,,,,,,,,,,,claude
-translated_20261223_0047,translated,,hi,translated,text,ऑफ़र 10 मिनट में खत्म होगा,n/a,n/a,false_urgency,unsure,,EN: Offer ends in 10 minutes,,,,,,,,,,,,,,,,,claude
-translated_20261223_0048,translated,,ta,translated,text,சலுகை 10 நிமிடங்களில் முடிகிறது,n/a,n/a,false_urgency,unsure,,EN: Offer ends in 10 minutes,,,,,,,,,,,,,,,,,claude
-translated_20261223_0049,translated,,mixed,translated,text,Offer 10 mins la mudiyum,n/a,n/a,false_urgency,unsure,,EN: Offer ends in 10 minutes,,,,,,,,,,,,,,,,,claude
-translated_20261223_0050,translated,,hi,translated,text,तेज़ी से बिक रहा है,n/a,n/a,false_urgency,unsure,,EN: Selling fast,,,,,,,,,,,,,,,,,claude
-translated_20261223_0051,translated,,ta,translated,text,வேகமாக விற்பனையாகிறது,n/a,n/a,false_urgency,unsure,,EN: Selling fast,,,,,,,,,,,,,,,,,claude
-translated_20261223_0052,translated,,mixed,translated,text,Fast ah sell aagudhu,n/a,n/a,false_urgency,unsure,,EN: Selling fast,,,,,,,,,,,,,,,,,claude
-translated_20261223_0053,translated,,hi,translated,text,इस आइटम की बहुत माँग है,n/a,n/a,false_urgency,unsure,,EN: This item is in high demand,,,,,,,,,,,,,,,,,claude
-translated_20261223_0054,translated,,ta,translated,text,இந்தப் பொருளுக்கு அதிக தேவை உள்ளது,n/a,n/a,false_urgency,unsure,,EN: This item is in high demand,,,,,,,,,,,,,,,,,claude
-translated_20261223_0055,translated,,mixed,translated,text,Is item ki high demand hai,n/a,n/a,false_urgency,unsure,,EN: This item is in high demand,,,,,,,,,,,,,,,,,claude
-translated_20261223_0056,translated,,hi,translated,text,स्टॉक में कुछ ही बचे हैं,n/a,n/a,false_urgency,unsure,,EN: Only a few left in stock,,,,,,,,,,,,,,,,,claude
-translated_20261223_0057,translated,,ta,translated,text,சில மட்டுமே கையிருப்பில் உள்ளன,n/a,n/a,false_urgency,unsure,,EN: Only a few left in stock,,,,,,,,,,,,,,,,,claude
-translated_20261223_0058,translated,,hi,translated,text,किसी ने 2 घंटे पहले बुक किया,n/a,n/a,false_urgency,unsure,,EN: Someone booked 2 hours ago,,,,,,,,,,,,,,,,,claude
-translated_20261223_0059,translated,,ta,translated,text,ஒருவர் 2 மணி நேரத்திற்கு முன் முன்பதிவு செய்தார்,n/a,n/a,false_urgency,unsure,,EN: Someone booked 2 hours ago,,,,,,,,,,,,,,,,,claude
-translated_20261223_0060,translated,,ta,translated,text,இந்த விலையில் 2 மட்டுமே மீதமுள்ளன,n/a,n/a,false_urgency,unsure,,EN: We have 2 left at this price,,,,,,,,,,,,,,,,,claude
-translated_20261223_0061,translated,,mixed,translated,text,Is price par sirf 2 bache hain,n/a,n/a,false_urgency,unsure,,EN: We have 2 left at this price,,,,,,,,,,,,,,,,,claude
-translated_20261223_0062,translated,,hi,translated,text,9 सीटें बची हैं,n/a,n/a,false_urgency,unsure,,EN: 9 seats left,,,,,,,,,,,,,,,,,claude
-translated_20261223_0063,translated,,ta,translated,text,9 இருக்கைகள் மீதமுள்ளன,n/a,n/a,false_urgency,unsure,,EN: 9 seats left,,,,,,,,,,,,,,,,,claude
-translated_20261223_0064,translated,,mixed,translated,text,9 seats dhaan irukku,n/a,n/a,false_urgency,unsure,,EN: 9 seats left,,,,,,,,,,,,,,,,,claude
-translated_20261223_0065,translated,,hi,translated,text,खरीदने का आखिरी मौका,n/a,n/a,false_urgency,unsure,,EN: Last chance to buy,,,,,,,,,,,,,,,,,claude
-translated_20261223_0066,translated,,ta,translated,text,வாங்க கடைசி வாய்ப்பு,n/a,n/a,false_urgency,unsure,,EN: Last chance to buy,,,,,,,,,,,,,,,,,claude
-translated_20261223_0067,translated,,mixed,translated,text,"Last chance hai, abhi kharido",n/a,n/a,false_urgency,unsure,,EN: Last chance to buy,,,,,,,,,,,,,,,,,claude
-translated_20261223_0068,translated,,hi,translated,text,आपका कार्ट 08:41 तक रिज़र्व है,n/a,n/a,false_urgency,unsure,,EN: Your cart is reserved for 08:41,,,,,,,,,,,,,,,,,claude
-translated_20261223_0069,translated,,ta,translated,text,உங்கள் கார்ட் 08:41 வரை ஒதுக்கப்பட்டுள்ளது,n/a,n/a,false_urgency,unsure,,EN: Your cart is reserved for 08:41,,,,,,,,,,,,,,,,,claude
-translated_20261223_0070,translated,,ta,translated,text,குறிப்பிட்ட நேரச் சலுகை,n/a,n/a,false_urgency,unsure,,EN: Limited time offer,,,,,,,,,,,,,,,,,claude
-translated_20261223_0071,translated,,hi,translated,checkbox,☑ यात्रा बीमा जोड़ें ₹299,yes,n/a,basket_sneaking,unsure,,EN: ☑ Add trip insurance ₹299,,,,,,,,,,,,,,,,,claude
-translated_20261223_0072,translated,,ta,translated,checkbox,☑ பயணக் காப்பீடு சேர்க்கவும் ₹299,yes,n/a,basket_sneaking,unsure,,EN: ☑ Add trip insurance ₹299,,,,,,,,,,,,,,,,,claude
-translated_20261223_0073,translated,,mixed,translated,checkbox,☑ Trip insurance add karo ₹299,yes,n/a,basket_sneaking,unsure,,EN: ☑ Add trip insurance ₹299,,,,,,,,,,,,,,,,,claude
-translated_20261223_0074,translated,,hi,translated,checkbox,☑ ₹5 दान करें,yes,n/a,basket_sneaking,unsure,,EN: ☑ Donate ₹5,,,,,,,,,,,,,,,,,claude
-translated_20261223_0075,translated,,ta,translated,checkbox,☑ ₹5 நன்கொடை அளிக்கவும்,yes,n/a,basket_sneaking,unsure,,EN: ☑ Donate ₹5,,,,,,,,,,,,,,,,,claude
-translated_20261223_0076,translated,,mixed,translated,checkbox,☑ ₹5 donate karo,yes,n/a,basket_sneaking,unsure,,EN: ☑ Donate ₹5,,,,,,,,,,,,,,,,,claude
-translated_20261223_0077,translated,,hi,translated,text,पिछले ऑर्डर का रद्दीकरण शुल्क ₹362,n/a,n/a,basket_sneaking,unsure,,EN: Previous order cancellation fee ₹362,,,,,,,,,,,,,,,,,claude
-translated_20261223_0078,translated,,ta,translated,text,முந்தைய ஆர்டரின் ரத்துக் கட்டணம் ₹362,n/a,n/a,basket_sneaking,unsure,,EN: Previous order cancellation fee ₹362,,,,,,,,,,,,,,,,,claude
-translated_20261223_0079,translated,,hi,translated,text,प्लेटफ़ॉर्म शुल्क ₹10,n/a,n/a,drip_pricing,unsure,,EN: Platform fee ₹10,,,,,,,,,,,,,,,,,claude
-translated_20261223_0080,translated,,ta,translated,text,தளக் கட்டணம் ₹10,n/a,n/a,drip_pricing,unsure,,EN: Platform fee ₹10,,,,,,,,,,,,,,,,,claude
-translated_20261223_0081,translated,,mixed,translated,text,Platform fee ₹10 lagega,n/a,n/a,drip_pricing,unsure,,EN: Platform fee ₹10,,,,,,,,,,,,,,,,,claude
-translated_20261223_0082,translated,,hi,translated,text,सुविधा शुल्क ₹92,n/a,n/a,drip_pricing,unsure,,EN: Convenience fee ₹92,,,,,,,,,,,,,,,,,claude
-translated_20261223_0083,translated,,ta,translated,text,வசதிக் கட்டணம் ₹92,n/a,n/a,drip_pricing,unsure,,EN: Convenience fee ₹92,,,,,,,,,,,,,,,,,claude
-translated_20261223_0084,translated,,mixed,translated,text,Convenience fee ₹92 extra varum,n/a,n/a,drip_pricing,unsure,,EN: Convenience fee ₹92,,,,,,,,,,,,,,,,,claude
-translated_20261223_0085,translated,,hi,translated,text,डिलीवरी शुल्क ₹35,n/a,n/a,drip_pricing,unsure,,EN: Delivery fee ₹35,,,,,,,,,,,,,,,,,claude
-translated_20261223_0086,translated,,ta,translated,text,டெலிவரி கட்டணம் ₹35,n/a,n/a,drip_pricing,unsure,,EN: Delivery fee ₹35,,,,,,,,,,,,,,,,,claude
-translated_20261223_0087,translated,,hi,translated,text,हैंडलिंग शुल्क ₹6,n/a,n/a,drip_pricing,unsure,,EN: Handling charge ₹6,,,,,,,,,,,,,,,,,claude
-translated_20261223_0088,translated,,ta,translated,text,கையாளுதல் கட்டணம் ₹6,n/a,n/a,drip_pricing,unsure,,EN: Handling charge ₹6,,,,,,,,,,,,,,,,,claude
-translated_20261223_0089,translated,,hi,translated,text,कुल ₹530 (सभी टैक्स और शुल्क सहित),n/a,n/a,interface_interference,unsure,,EN: To pay ₹530 (incl. all taxes and charges),,,,,,,,,,,,,,,,,claude
-translated_20261223_0090,translated,,ta,translated,text,மொத்தம் ₹530 (அனைத்து வரிகள் மற்றும் கட்டணங்கள் உட்பட),n/a,n/a,interface_interference,unsure,,EN: To pay ₹530 (incl. all taxes and charges),,,,,,,,,,,,,,,,,claude
-translated_20261223_0091,translated,,hi,translated,text,डिलीवरी और हैंडलिंग ₹53,n/a,n/a,interface_interference,unsure,,EN: Delivery and handling ₹53,,,,,,,,,,,,,,,,,claude
-translated_20261223_0092,translated,,ta,translated,text,டெலிவரி மற்றும் கையாளுதல் ₹53,n/a,n/a,interface_interference,unsure,,EN: Delivery and handling ₹53,,,,,,,,,,,,,,,,,claude
+translated_20261223_0001,translated,,hi,translated,text,"नहीं, मैं पूरी कीमत देना पसंद करूँगा",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I'd rather pay full price | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0002,translated,,ta,translated,text,"வேண்டாம், நான் முழு விலையே கொடுக்கிறேன்",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I'd rather pay full price | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0003,translated,,mixed,translated,text,"No thanks, mujhe full price hi dena hai",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I'd rather pay full price | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0004,translated,,hi,translated,text,"नहीं, मुझे पैसे बचाना पसंद नहीं",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I don't like saving money | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0005,translated,,ta,translated,text,"வேண்டாம், எனக்குப் பணம் சேமிக்கப் பிடிக்காது",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I don't like saving money | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0006,translated,,mixed,translated,text,"Venaam, enakku money save panna pidikkadhu",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I don't like saving money | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0007,translated,,hi,translated,text,"नहीं, मुझे छूट नहीं चाहिए",n/a,n/a,confirm_shaming,sure,,"EN: No, I don't want a discount | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0008,translated,,ta,translated,text,"வேண்டாம், எனக்குத் தள்ளுபடி தேவையில்லை",n/a,n/a,confirm_shaming,sure,,"EN: No, I don't want a discount | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0009,translated,,mixed,translated,text,"Nahi, mujhe discount nahi chahiye",n/a,n/a,confirm_shaming,sure,,"EN: No, I don't want a discount | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0010,translated,,hi,translated,text,"नहीं, मैं जोखिम उठाने को तैयार हूँ",n/a,n/a,confirm_shaming,sure,,"EN: No, I'll take the risk | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0011,translated,,ta,translated,text,"வேண்டாம், ஆபத்தை நானே ஏற்கிறேன்",n/a,n/a,confirm_shaming,sure,,"EN: No, I'll take the risk | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0012,translated,,mixed,translated,text,"Nahi, main risk le lunga",n/a,n/a,confirm_shaming,sure,,"EN: No, I'll take the risk | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0013,translated,,hi,translated,text,मुझे अपनी यात्रा की सुरक्षा की परवाह नहीं,n/a,n/a,confirm_shaming,sure,,EN: I don't care about protecting my trip | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0014,translated,,ta,translated,text,என் பயணத்தின் பாதுகாப்பு பற்றி எனக்குக் கவலையில்லை,n/a,n/a,confirm_shaming,sure,,EN: I don't care about protecting my trip | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0015,translated,,mixed,translated,text,Trip safety pathi enakku kavalai illa,n/a,n/a,confirm_shaming,sure,,EN: I don't care about protecting my trip | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0016,translated,,hi,translated,text,"नहीं, मुझे अच्छे ऑफ़र पसंद नहीं",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I don't like good deals | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0017,translated,,ta,translated,text,"வேண்டாம், நல்ல சலுகைகள் எனக்குப் பிடிக்காது",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I don't like good deals | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0018,translated,,hi,translated,text,"नहीं, मुझे मुफ़्त डिलीवरी पसंद नहीं",n/a,n/a,confirm_shaming,sure,,"EN: No, I hate free delivery | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0019,translated,,ta,translated,text,"வேண்டாம், இலவச டெலிவரி எனக்குப் பிடிக்காது",n/a,n/a,confirm_shaming,sure,,"EN: No, I hate free delivery | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0020,translated,,mixed,translated,text,"Free delivery venaam, I like paying more",n/a,n/a,confirm_shaming,sure,,"EN: No, I hate free delivery | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0021,translated,,hi,translated,text,"नहीं, मैं यह ऑफ़र गँवा दूँगा",n/a,n/a,confirm_shaming,sure,,"EN: No, I'll miss out on this offer | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0022,translated,,ta,translated,text,"வேண்டாம், இந்தச் சலுகையை இழக்கிறேன்",n/a,n/a,confirm_shaming,sure,,"EN: No, I'll miss out on this offer | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0023,translated,,hi,translated,text,"नहीं, मैं ज़रूरतमंद बच्चों की मदद नहीं करना चाहता",n/a,n/a,confirm_shaming,sure,,"EN: No, I don't want to help children in need | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0024,translated,,ta,translated,text,"வேண்டாம், ஏழைக் குழந்தைகளுக்கு உதவ விருப்பமில்லை",n/a,n/a,confirm_shaming,sure,,"EN: No, I don't want to help children in need | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0025,translated,,mixed,translated,text,"Nahi, bachchon ki madad nahi karni",n/a,n/a,confirm_shaming,sure,,"EN: No, I don't want to help children in need | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0026,translated,,hi,translated,text,"नहीं, मुझे अच्छा दिखने की ज़रूरत नहीं",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I don't need to look good | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0027,translated,,ta,translated,text,"வேண்டாம், நான் அழகாகத் தெரிய வேண்டியதில்லை",n/a,n/a,confirm_shaming,sure,,"EN: No thanks, I don't need to look good | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0028,translated,,hi,translated,text,अगर आप बीमा छोड़ना नहीं चाहते तो इस बॉक्स को अनचेक करें,n/a,n/a,trick_question,sure,,EN: Uncheck this box if you do not want to skip insurance | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0029,translated,,ta,translated,text,காப்பீட்டைத் தவிர்க்க விரும்பவில்லை என்றால் இந்தத் தேர்வை நீக்கவும்,n/a,n/a,trick_question,sure,,EN: Uncheck this box if you do not want to skip insurance | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0030,translated,,mixed,translated,text,Insurance skip nahi karna hai toh box untick karo,n/a,n/a,trick_question,sure,,EN: Uncheck this box if you do not want to skip insurance | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0031,translated,,hi,translated,text,अगर आप ऑफ़र नहीं पाना चाहते तो यहाँ टिक करें,n/a,n/a,trick_question,sure,,EN: Tick here if you do not want to receive offers | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0032,translated,,ta,translated,text,சலுகைகளைப் பெற விரும்பவில்லை என்றால் இங்கே டிக் செய்யவும்,n/a,n/a,trick_question,sure,,EN: Tick here if you do not want to receive offers | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0033,translated,,mixed,translated,text,Offers vendam na inga tick pannunga,n/a,n/a,trick_question,sure,,EN: Tick here if you do not want to receive offers | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0034,translated,,hi,translated,text,अगर आप लाभ खोना नहीं चाहते तो अनटिक न करें,n/a,n/a,trick_question,sure,,EN: Do not untick if you do not want to lose benefits | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0035,translated,,ta,translated,text,பலன்களை இழக்க விரும்பவில்லை என்றால் தேர்வை நீக்க வேண்டாம்,n/a,n/a,trick_question,sure,,EN: Do not untick if you do not want to lose benefits | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0036,translated,,mixed,translated,text,Benefits miss panna vendam na untick pannadheenga,n/a,n/a,trick_question,sure,,EN: Do not untick if you do not want to lose benefits | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0037,translated,,hi,translated,text,अगर आप नहीं चाहते कि हम ऑफ़र भेजना बंद करें तो इसे खाली छोड़ें,n/a,n/a,trick_question,sure,,EN: Leave this unticked if you don't want us to stop sending offers | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0038,translated,,ta,translated,text,நாங்கள் சலுகைகள் அனுப்புவதை நிறுத்த வேண்டாம் என்றால் இதை டிக் செய்யாதீர்கள்,n/a,n/a,trick_question,sure,,EN: Leave this unticked if you don't want us to stop sending offers | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0039,translated,,hi,translated,text,"जारी रखने पर आपको ऑफ़र मिलेंगे, जब तक आप मना न करें",n/a,n/a,trick_question,sure,,EN: By continuing you agree to receive offers unless you tell us not to | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0040,translated,,ta,translated,text,"நீங்கள் மறுக்காவிட்டால், தொடர்வதன் மூலம் சலுகைகளைப் பெற ஒப்புக்கொள்கிறீர்கள்",n/a,n/a,trick_question,sure,,EN: By continuing you agree to receive offers unless you tell us not to | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0041,translated,,hi,translated,text,"जल्दी करें, सिर्फ़ 1 बचा है!",n/a,n/a,false_urgency,sure,,"EN: Hurry, only 1 left! | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0042,translated,,ta,translated,text,"சீக்கிரம், 1 மட்டுமே உள்ளது!",n/a,n/a,false_urgency,sure,,"EN: Hurry, only 1 left! | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0043,translated,,mixed,translated,text,"Jaldi karo, sirf 1 left!",n/a,n/a,false_urgency,sure,,"EN: Hurry, only 1 left! | reviewed by Pradhakshina 23 Dec",,,,,,,,,,,,,,,,,claude
+translated_20261223_0044,translated,,hi,translated,text,5 लोग अभी इसे देख रहे हैं,n/a,n/a,false_urgency,sure,,EN: 5 people are viewing this right now | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0045,translated,,ta,translated,text,5 பேர் இப்போது இதைப் பார்க்கிறார்கள்,n/a,n/a,false_urgency,sure,,EN: 5 people are viewing this right now | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0046,translated,,mixed,translated,text,5 log abhi isse dekh rahe hain,n/a,n/a,false_urgency,sure,,EN: 5 people are viewing this right now | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0047,translated,,hi,translated,text,ऑफ़र 10 मिनट में खत्म होगा,n/a,n/a,false_urgency,sure,,EN: Offer ends in 10 minutes | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0048,translated,,ta,translated,text,சலுகை 10 நிமிடங்களில் முடிகிறது,n/a,n/a,false_urgency,sure,,EN: Offer ends in 10 minutes | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0049,translated,,mixed,translated,text,Offer 10 mins la mudiyum,n/a,n/a,false_urgency,sure,,EN: Offer ends in 10 minutes | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0050,translated,,hi,translated,text,तेज़ी से बिक रहा है,n/a,n/a,false_urgency,sure,,EN: Selling fast | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0051,translated,,ta,translated,text,வேகமாக விற்பனையாகிறது,n/a,n/a,false_urgency,sure,,EN: Selling fast | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0052,translated,,mixed,translated,text,Fast ah sell aagudhu,n/a,n/a,false_urgency,sure,,EN: Selling fast | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0053,translated,,hi,translated,text,इस आइटम की बहुत माँग है,n/a,n/a,false_urgency,sure,,EN: This item is in high demand | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0054,translated,,ta,translated,text,இந்தப் பொருளுக்கு அதிக தேவை உள்ளது,n/a,n/a,false_urgency,sure,,EN: This item is in high demand | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0055,translated,,mixed,translated,text,Is item ki high demand hai,n/a,n/a,false_urgency,sure,,EN: This item is in high demand | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0056,translated,,hi,translated,text,स्टॉक में कुछ ही बचे हैं,n/a,n/a,false_urgency,sure,,EN: Only a few left in stock | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0057,translated,,ta,translated,text,சில மட்டுமே கையிருப்பில் உள்ளன,n/a,n/a,false_urgency,sure,,EN: Only a few left in stock | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0058,translated,,hi,translated,text,किसी ने 2 घंटे पहले बुक किया,n/a,n/a,false_urgency,sure,,EN: Someone booked 2 hours ago | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0059,translated,,ta,translated,text,ஒருவர் 2 மணி நேரத்திற்கு முன் முன்பதிவு செய்தார்,n/a,n/a,false_urgency,sure,,EN: Someone booked 2 hours ago | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0060,translated,,ta,translated,text,இந்த விலையில் 2 மட்டுமே மீதமுள்ளன,n/a,n/a,false_urgency,sure,,EN: We have 2 left at this price | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0061,translated,,mixed,translated,text,Is price par sirf 2 bache hain,n/a,n/a,false_urgency,sure,,EN: We have 2 left at this price | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0062,translated,,hi,translated,text,9 सीटें बची हैं,n/a,n/a,false_urgency,sure,,EN: 9 seats left | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0063,translated,,ta,translated,text,9 இருக்கைகள் மீதமுள்ளன,n/a,n/a,false_urgency,sure,,EN: 9 seats left | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0064,translated,,mixed,translated,text,9 seats dhaan irukku,n/a,n/a,false_urgency,sure,,EN: 9 seats left | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0065,translated,,hi,translated,text,खरीदने का आखिरी मौका,n/a,n/a,false_urgency,sure,,EN: Last chance to buy | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0066,translated,,ta,translated,text,வாங்க கடைசி வாய்ப்பு,n/a,n/a,false_urgency,sure,,EN: Last chance to buy | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0067,translated,,mixed,translated,text,"Last chance hai, abhi kharido",n/a,n/a,false_urgency,sure,,EN: Last chance to buy | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0068,translated,,hi,translated,text,आपका कार्ट अगले 08:41 मिनट के लिए रिज़र्व है,n/a,n/a,false_urgency,sure,,EN: Your cart is reserved for 08:41 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0069,translated,,ta,translated,text,உங்கள் கார்ட் இன்னும் 08:41 நிமிடங்களுக்கு ஒதுக்கப்பட்டுள்ளது,n/a,n/a,false_urgency,sure,,EN: Your cart is reserved for 08:41 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0070,translated,,ta,translated,text,குறிப்பிட்ட நேரச் சலுகை,n/a,n/a,false_urgency,sure,,EN: Limited time offer | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0071,translated,,hi,translated,checkbox,☑ यात्रा बीमा जोड़ें ₹299,yes,n/a,basket_sneaking,sure,,EN: ☑ Add trip insurance ₹299 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0072,translated,,ta,translated,checkbox,☑ பயணக் காப்பீடு சேர்க்கவும் ₹299,yes,n/a,basket_sneaking,sure,,EN: ☑ Add trip insurance ₹299 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0073,translated,,mixed,translated,checkbox,☑ Trip insurance add karo ₹299,yes,n/a,basket_sneaking,sure,,EN: ☑ Add trip insurance ₹299 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0074,translated,,hi,translated,checkbox,☑ ₹5 दान करें,yes,n/a,basket_sneaking,sure,,EN: ☑ Donate ₹5 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0075,translated,,ta,translated,checkbox,☑ ₹5 நன்கொடை அளிக்கவும்,yes,n/a,basket_sneaking,sure,,EN: ☑ Donate ₹5 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0076,translated,,mixed,translated,checkbox,☑ ₹5 donate karo,yes,n/a,basket_sneaking,sure,,EN: ☑ Donate ₹5 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0077,translated,,hi,translated,text,पिछले ऑर्डर का रद्दीकरण शुल्क ₹362,n/a,n/a,basket_sneaking,sure,,EN: Previous order cancellation fee ₹362 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0078,translated,,ta,translated,text,முந்தைய ஆர்டரின் ரத்துக் கட்டணம் ₹362,n/a,n/a,basket_sneaking,sure,,EN: Previous order cancellation fee ₹362 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0079,translated,,hi,translated,text,प्लेटफ़ॉर्म शुल्क ₹10,n/a,n/a,drip_pricing,sure,,EN: Platform fee ₹10 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0080,translated,,ta,translated,text,தளக் கட்டணம் ₹10,n/a,n/a,drip_pricing,sure,,EN: Platform fee ₹10 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0081,translated,,mixed,translated,text,Platform fee ₹10 lagega,n/a,n/a,drip_pricing,sure,,EN: Platform fee ₹10 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0082,translated,,hi,translated,text,सुविधा शुल्क ₹92,n/a,n/a,drip_pricing,sure,,EN: Convenience fee ₹92 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0083,translated,,ta,translated,text,வசதிக் கட்டணம் ₹92,n/a,n/a,drip_pricing,sure,,EN: Convenience fee ₹92 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0084,translated,,mixed,translated,text,Convenience fee ₹92 extra varum,n/a,n/a,drip_pricing,sure,,EN: Convenience fee ₹92 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0085,translated,,hi,translated,text,डिलीवरी शुल्क ₹35,n/a,n/a,drip_pricing,sure,,EN: Delivery fee ₹35 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0086,translated,,ta,translated,text,டெலிவரி கட்டணம் ₹35,n/a,n/a,drip_pricing,sure,,EN: Delivery fee ₹35 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0087,translated,,hi,translated,text,हैंडलिंग शुल्क ₹6,n/a,n/a,drip_pricing,sure,,EN: Handling charge ₹6 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0088,translated,,ta,translated,text,கையாளுதல் கட்டணம் ₹6,n/a,n/a,drip_pricing,sure,,EN: Handling charge ₹6 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0089,translated,,hi,translated,text,कुल ₹530 (सभी टैक्स और शुल्क सहित),n/a,n/a,interface_interference,sure,,EN: To pay ₹530 (incl. all taxes and charges) | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0090,translated,,ta,translated,text,மொத்தம் ₹530 (அனைத்து வரிகள் மற்றும் கட்டணங்கள் உட்பட),n/a,n/a,interface_interference,sure,,EN: To pay ₹530 (incl. all taxes and charges) | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0091,translated,,hi,translated,text,डिलीवरी और हैंडलिंग ₹53,n/a,n/a,interface_interference,sure,,EN: Delivery and handling ₹53 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
+translated_20261223_0092,translated,,ta,translated,text,டெலிவரி மற்றும் கையாளுதல் ₹53,n/a,n/a,interface_interference,sure,,EN: Delivery and handling ₹53 | reviewed by Pradhakshina 23 Dec,,,,,,,,,,,,,,,,,claude
