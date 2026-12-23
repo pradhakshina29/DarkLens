@@ -3,6 +3,7 @@
 Usage (from the repo folder):
     python tools/merge_collected.py                  # reads from your Downloads folder
     python tools/merge_collected.py path/to/folder   # or from another folder
+    python tools/merge_collected.py --positives-only # to_label.csv = only likely dark patterns
 
 Writes:
 - dataset/collected.csv  every unique element (same text on the same site is kept once).
@@ -24,7 +25,9 @@ from urllib.parse import urlparse
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "dataset" / "collected.csv"
 TO_LABEL = REPO / "dataset" / "to_label.csv"
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "Downloads"
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+POSITIVES_ONLY = "--positives-only" in sys.argv
+SRC = Path(ARGS[0]) if ARGS else Path.home() / "Downloads"
 SAMPLE_SIZE = 1000
 random.seed(42)  # same sample every time you run it
 
@@ -102,6 +105,9 @@ random.shuffle(must)
 random.shuffle(plain)
 must = must[: int(SAMPLE_SIZE * 0.7)]
 sample = must + plain[: SAMPLE_SIZE - len(must)]
+if POSITIVES_ONLY:  # hunting for dark patterns: skip everything that looks like "none"
+    sample = [r for r in unlabelled if r.get("suggested_label", "none") != "none"
+              or r.get("preselected") == "yes" or (r.get("kind") == "fee" and r.get("in_bill") == "yes")]
 sample.sort(key=lambda r: (r["platform"], r["id"]))
 
 with open(TO_LABEL, "w", encoding="utf-8-sig", newline="") as f:

@@ -53,6 +53,8 @@ DECISIONS = [
     ("Book early as prices rise", "false_urgency", "sure", "redBus: pressure to book before prices rise; reviewed by Pradhakshina"),
     ("2,00,000+ orders from", "false_urgency", "sure", "Flipkart social proof (guide 4.1, rule added 13 Dec)"),
     ("2 மணிநேரம் 49 நிமிடங்களுக்குள்", "none", "sure", "Tamil 'within 2 h 49 min': delivery cut-off (guide: doesn't count)"),
+    ("38,352 people", "false_urgency", "sure", "1mg '38,352 people bought recently' (split in two rows): social proof"),
+    ("bought recently", "false_urgency", "sure", "second half of the 1mg social-proof line"),
     ("Hot Deal", "false_urgency", "sure", "deal badge pressuring a quick buy; reviewed by Pradhakshina"),
 
     # neutral options and opt-ins (guide 4.2, 4.3)
