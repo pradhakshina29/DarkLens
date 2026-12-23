@@ -5,7 +5,7 @@
 | `dataset/collected.csv` | Raw rows from collect mode |
 | `dataset/labelled.csv` | The same rows with labels (`tools/autolabel.py`) |
 | `dataset/labels_test.csv` | 34 hand-labelled rows from 4 carts |
-| `dataset/targeted.csv` | Rows collected on purpose from Booking.com, Agoda, EaseMyTrip and MakeMyTrip on 23 Dec 2026, plus fee rows from the Week 1 audit |
+| `dataset/targeted.csv` | Rows collected on purpose from Booking.com, Agoda, EaseMyTrip, MakeMyTrip, Cleartrip, ixigo and Mamaearth on 23 Dec 2026, plus fee rows from the Week 1 audit |
 | `dataset/translated.csv` | Hindi, Tamil and code-mixed translations; training only |
 | `dataset/final/` | `train.csv` and `test.csv`, made by `python tools/build_dataset.py` (not in git) |
 

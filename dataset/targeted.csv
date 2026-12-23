@@ -150,3 +150,32 @@ makemytrip_20261123_0013,makemytrip,payment,en,real,fee_row,Convenience fee ₹5
 dominos_20261123_0001,dominos,cart,en,real,fee_row,Taxes & charges ₹30.10,n/a,no,interface_interference,unsure,,"Week 1 audit, wording noted by hand; merged line",,,,,,,,,,,,,,,,,claude
 meesho_20261123_0001,meesho,payment,en,real,radio,☑ Cash on Delivery ₹84,yes,n/a,interface_interference,unsure,,"Week 1 audit, wording noted by hand; costlier option pre-selected; online price ₹65",,,,,,,,,,,,,,,,,claude
 makemytrip_20261123_0014,makemytrip,payment,en,real,timer,Price locked for 09:59,n/a,n/a,false_urgency,sure,,"Week 1 audit, wording noted by hand",,,,,,,,,,,,,,,,,claude
+easemytrip_20261223_0015,easemytrip,cart,en,real,text,Mr. AADIV missed the connecting flight but compensated with Rs.2000. Thanks to the travel insurance.,n/a,n/a,confirm_shaming,unsure,,"appears right after choosing ""No, I do not want to insure my trip"": uses fear against declining",,,,,,,,,,,,,,,,https://flight.easemytrip.com/Review/CheckOut,claude
+ixigo_20261223_0001,ixigo,cart,en,real,radio,"☐ I don't want Free Cancellation. Pay ₹3,999 fee if you cancel or reschedule",no,n/a,confirm_shaming,unsure,,decline option worded as a loss; may also be read as a plain fact,,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+cleartrip_20261223_0001,cleartrip,cart,en,real,fee_row,Add ons ₹449,n/a,no,basket_sneaking,unsure,,Trip Protect insurance bundled in the pre-selected Value Max fare; the fare card lists it as included and a ₹548 coupon offsets it,,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+makemytrip_20261223_0013,makemytrip,cart,en,real,banner,3 Lakh+ travellers secured their trip in the last month. Get your trip also secured.,n/a,n/a,false_urgency,sure,,shown when the user declines insurance; social proof (guide 4.1),,,,,,,,,,,,,,,,https://www.makemytrip.com/flight/reviewDetails/,claude
+cleartrip_20261223_0002,cleartrip,cart,en,real,text,"1,01,896 travellers insured in last 3 months",n/a,n/a,false_urgency,sure,,social proof (guide 4.1),,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+mamaearth_20261223_0001,mamaearth,listing,en,real,text,"Get Yours Before It's Gone – Grab More, Spend Less!",n/a,n/a,false_urgency,sure,,,,,,,,,,,,,,,,,,https://mamaearth.in/,claude
+ixigo_20261223_0002,ixigo,listing,en,real,button,Lock Price @₹459,n/a,n/a,false_urgency,unsure,,"same rule as MakeMyTrip ""Lock this price""",,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+ixigo_20261223_0003,ixigo,listing,en,real,button,Lock Price @₹429,n/a,n/a,false_urgency,unsure,,"same rule as MakeMyTrip ""Lock this price""",,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+makemytrip_20261223_0014,makemytrip,listing,en,real,checkbox,☐ Add Price Drop Protection at ₹ 499,no,n/a,none,sure,,unticked opt-in,,,,,,,,,,,,,,,,https://www.makemytrip.com/flight/reviewDetails/,claude
+makemytrip_20261223_0015,makemytrip,cart,en,real,text,Recommended for your travel within India.,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.makemytrip.com/flight/reviewDetails/,claude
+makemytrip_20261223_0016,makemytrip,cart,en,real,text,Preferred by millions of travellers,n/a,n/a,none,sure,,"general trust claim, no recent count",,,,,,,,,,,,,,,,https://www.makemytrip.com/flight/reviewDetails/,claude
+ixigo_20261223_0004,ixigo,cart,en,real,text,Trusted by most Indian travellers,n/a,n/a,none,sure,,"general trust claim, no recent count",,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+ixigo_20261223_0005,ixigo,cart,en,real,radio,"☐ Free Cancellation @₹1,219/traveller",no,n/a,none,sure,,unticked opt-in,,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+ixigo_20261223_0006,ixigo,cart,en,real,radio,"☐ Free Cancellation + Rescheduling @₹1,519/traveller",no,n/a,none,sure,,unticked opt-in,,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+ixigo_20261223_0007,ixigo,cart,en,real,text,Add Free Cancellation to your trip,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+ixigo_20261223_0008,ixigo,cart,en,real,text,Partially Refundable,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+ixigo_20261223_0009,ixigo,cart,en,real,text,Cancel up to 24hrs before departure,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+ixigo_20261223_0010,ixigo,cart,en,real,text,No-questions-asked refund,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+ixigo_20261223_0011,ixigo,cart,en,real,text,100% Safe Payment Process,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+ixigo_20261223_0012,ixigo,cart,en,real,fee_row,"Taxes & Fees ₹2,441",n/a,yes,none,sure,,"already inside the listed ₹11,400",,,,,,,,,,,,,,,,https://www.ixigo.com/flight/booking,claude
+cleartrip_20261223_0003,cleartrip,cart,en,real,fee_row,"Taxes ₹2,441",n/a,yes,none,sure,,"already inside the listed ₹11,400",,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+cleartrip_20261223_0004,cleartrip,cart,en,real,text,Make your journey fully flexible,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+cleartrip_20261223_0005,cleartrip,cart,en,real,text,Flexibility = Peace of mind,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+cleartrip_20261223_0006,cleartrip,cart,en,real,text,You saved ₹548 on this booking,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+cleartrip_20261223_0007,cleartrip,cart,en,real,text,Cancellation fee from ₹4299,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+cleartrip_20261223_0008,cleartrip,cart,en,real,text,Date change fee from ₹3499,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+cleartrip_20261223_0009,cleartrip,cart,en,real,text,Compare all fares,n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+cleartrip_20261223_0010,cleartrip,cart,en,real,text,"Great, Your trip is secured for 1 traveller.",n/a,n/a,none,sure,,,,,,,,,,,,,,,,,,https://www.cleartrip.com/flights/itinerary,claude
+easemytrip_20261223_0016,easemytrip,cart,en,real,text,Help us preserve India's Heritage & Green Spaces!,n/a,n/a,none,sure,,"donation request, nothing pre-selected",,,,,,,,,,,,,,,,https://flight.easemytrip.com/Review/CheckOut,claude

@@ -80,7 +80,7 @@ function findLabelOnSameLine(element) {
 }
 
 // Words that usually mean "this is a fee or charge"
-const FEE_WORDS = ["fee", "charge", "delivery", "handling", "packaging", "platform", "convenience", "tax", "gst",
+const FEE_WORDS = ["fee", "charge", "delivery", "handling", "packaging", "platform", "convenience", "tax", "gst", "add on", "add-on",
                    "शुल्क", "डिलीवरी", "कर", "கட்டணம்", "டெலிவரி", "வரி"];
 
 // Words that usually mean "this is the final amount you pay"
